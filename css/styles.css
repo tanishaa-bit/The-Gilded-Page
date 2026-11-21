@@ -1,0 +1,3932 @@
+/* ==========================================================================
+   THE GILDED PAGE — MASTER STYLESHEET
+   Vintage-inspired European Literary Journal & Victorian Library Aesthetic
+   ========================================================================== */
+
+/* --- Custom Properties & Palette --- */
+:root {
+  --color-ivory: #F3EBDD;
+  --color-parchment: #E9D9BD;
+  --color-parchment-light: #FBF7F0;
+  --color-parchment-card: #F4ECE0;
+  --color-parchment-dark: #DEC7A5;
+  --color-espresso: #35251E;
+  --color-vintage-brown: #65442F;
+  --color-muted-gold: #B69A62;
+  --color-gold-dark: #8F7441;
+  --color-gold-light: #DFCBA4;
+  /* Old-school rich antique brown & warm leather palette (replacing cherry red) */
+  --color-burgundy: #4A2E1B;          /* Rich Antique Walnut / Saddle Leather Brown */
+  --color-burgundy-dark: #2C1A0F;     /* Deep Bookbinder Leather Brown */
+  --color-burgundy-light: #684227;    /* Warm Burnished Chestnut Leather */
+  --color-outer-border: #20130B;      /* Deep Antique Leather Outer Margin */
+  
+  --color-old-brown: #4A2E1B;
+  --color-old-brown-dark: #2C1A0F;
+  --color-old-brown-light: #684227;
+  --color-faded-sepia: #A88969;
+  --color-ink-subtle: #574338;
+  --color-border-ornament: rgba(101, 68, 47, 0.28);
+  --color-border-gold: rgba(182, 154, 98, 0.45);
+
+  --font-gothic: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+  --font-cinzel: 'Cinzel Decorative', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Garamond, Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, 'Times New Roman', serif;
+
+  --shadow-vintage: 0 4px 14px rgba(53, 37, 30, 0.08), 0 1px 3px rgba(53, 37, 30, 0.05);
+  --shadow-card: 0 8px 24px rgba(53, 37, 30, 0.12), 0 2px 6px rgba(53, 37, 30, 0.06);
+  --shadow-hover: 0 16px 36px rgba(53, 37, 30, 0.18), 0 0 0 1px var(--color-muted-gold);
+  --shadow-modal: 0 25px 60px rgba(25, 15, 10, 0.45);
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --transition-smooth: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s ease-in-out;
+}
+
+/* --- Base & Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 17px;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-outer-border);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-espresso);
+  background-color: var(--color-outer-border);
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* --- Top-Level Vintage Broadside Frame (Inspired by Heritage Press Reference) --- */
+.site-wrapper {
+  max-width: 1540px;
+  margin: 16px auto;
+  position: relative;
+  background-color: var(--color-ivory);
+  background-image: 
+    radial-gradient(ellipse at 50% 10%, rgba(255, 250, 240, 0.6) 0%, rgba(233, 217, 189, 0.45) 80%),
+    url('../images/parchment-bg.webp'),
+    url('../images/parchment-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: scroll;
+  box-shadow: 
+    0 0 0 1px var(--color-muted-gold),
+    0 0 0 5px var(--color-burgundy-dark),
+    0 0 0 6px var(--color-muted-gold),
+    0 20px 50px rgba(0, 0, 0, 0.55);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+@media (max-width: 1560px) {
+  .site-wrapper {
+    margin: 8px;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-wrapper {
+    margin: 0;
+    box-shadow: none;
+  }
+}
+
+/* --- Antique Flourish Header & Line Ornaments --- */
+.ornamental-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 22px auto;
+  max-width: 480px;
+  color: var(--color-muted-gold);
+}
+
+.ornamental-divider::before,
+.ornamental-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-muted-gold), transparent);
+}
+
+.ornamental-symbol {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-burgundy);
+  filter: drop-shadow(0 1px 1px rgba(182, 154, 98, 0.4));
+}
+
+.section-tag {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 8px auto;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-weight: 600;
+  color: var(--color-espresso);
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  max-width: 680px;
+  margin: 8px auto 0 auto;
+}
+
+/* --- Buttons & Victorian Badges --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 26px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  outline: none;
+  white-space: nowrap;
+}
+
+.btn-burgundy {
+  background: linear-gradient(180deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-muted-gold);
+  box-shadow: 0 4px 10px rgba(53, 37, 30, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.btn-burgundy:hover {
+  background: linear-gradient(180deg, var(--color-burgundy-light) 0%, var(--color-burgundy) 100%);
+  color: #FFFFFF;
+  border-color: var(--color-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(53, 37, 30, 0.35);
+}
+
+.btn-burgundy:active {
+  transform: translateY(0);
+}
+
+.btn-parchment {
+  background-color: var(--color-parchment-light);
+  color: var(--color-espresso);
+  border: 1px solid var(--color-vintage-brown);
+  box-shadow: 0 2px 8px rgba(53, 37, 30, 0.08);
+}
+
+.btn-parchment:hover {
+  background-color: var(--color-parchment);
+  border-color: var(--color-burgundy);
+  color: var(--color-burgundy);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(53, 37, 30, 0.12);
+}
+
+.btn-sm {
+  padding: 7px 16px;
+  font-size: 0.85rem;
+}
+
+.diamond-bullet {
+  font-size: 0.65rem;
+  color: var(--color-muted-gold);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(243, 235, 221, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-ornament);
+  box-shadow: 0 2px 10px rgba(53, 37, 30, 0.05);
+  transition: var(--transition-fast);
+}
+
+.landing-site-header,
+.site-header:has(.landing-header-inner) {
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--color-espresso);
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(53, 37, 30, 0.15));
+  transition: transform 0.4s ease;
+}
+
+.brand-container:hover .brand-emblem {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.brand-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-family: var(--font-gothic);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--color-espresso);
+  letter-spacing: 0.02em;
+}
+
+.brand-tagline {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-vintage-brown);
+  margin-top: 2px;
+}
+
+/* Landing Page Clean Top Header with Brand & Made With Love Stamp */
+.landing-header-inner {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 18px 32px;
+}
+
+.header-stamp-wrapper {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 105;
+  pointer-events: none;
+}
+
+.header-sticker-love {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(60, 40, 20, 0.22));
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+}
+
+.landing-brand {
+  gap: 18px;
+}
+
+.landing-brand-emblem {
+  width: auto;
+  height: 72px;
+  max-width: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 6px rgba(53, 37, 30, 0.16));
+}
+
+.landing-brand-title {
+  font-family: var(--font-cinzel), 'Cinzel Decorative', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.95rem;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.landing-brand-tagline {
+  font-size: 0.96rem;
+  letter-spacing: 0.16em;
+}
+
+/* Navigation Links */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 12px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--color-espresso);
+  font-weight: 500;
+  position: relative;
+  padding: 4px 6px;
+  transition: var(--transition-fast);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-burgundy);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  color: var(--color-burgundy);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-ornament {
+  color: var(--color-muted-gold);
+  font-size: 0.75rem;
+  opacity: 0.8;
+  user-select: none;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Saved Ledger Pill */
+.ledger-trigger {
+  background: transparent;
+  border: 1px solid var(--color-border-ornament);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-espresso);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+
+.ledger-trigger:hover {
+  background-color: var(--color-parchment);
+  border-color: var(--color-muted-gold);
+  color: var(--color-burgundy);
+}
+
+.ledger-badge {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  font-size: 0.75rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Mobile Toggle */
+.mobile-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--color-muted-gold);
+  color: var(--color-espresso);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1.25rem;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  padding: 65px 48px 85px 48px;
+  border-bottom: 1px solid var(--color-border-ornament);
+  background-color: var(--color-ivory);
+  background-image: 
+    linear-gradient(135deg, rgba(243, 235, 221, 0.94) 0%, rgba(243, 235, 221, 0.84) 45%, rgba(243, 235, 221, 0.62) 75%, rgba(243, 235, 221, 0.88) 100%),
+    url('../images/landing-vintage-parchment.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* Vintage French postal mark & botanical rose accent layers */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  background-image: url('../images/landing-vintage-parchment.jpg');
+  background-size: cover;
+  background-position: right top;
+  opacity: 0.38;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 320px;
+  background-image: url('../images/landing-vintage-parchment.jpg');
+  background-size: 576px 1024px;
+  background-position: left top;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-super-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 14px;
+  background-color: rgba(182, 154, 98, 0.15);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  width: fit-content;
+  margin-bottom: 20px;
+}
+
+.hero-brand-gothic {
+  font-family: var(--font-gothic);
+  font-size: clamp(2.4rem, 4.2vw, 4rem);
+  color: var(--color-espresso);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+}
+
+.hero-main-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 2.65vw, 2.5rem);
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-burgundy);
+  line-height: 1.25;
+  margin-bottom: 20px;
+  max-width: 580px;
+}
+
+.hero-description {
+  font-family: var(--font-body);
+  font-size: 1.04rem;
+  color: var(--color-ink-subtle);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 580px;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+/* Redesigned Emily Dickinson Floral Quote Card */
+.hero-quote-floral-wrapper {
+  width: clamp(310px, 38vw, 460px);
+  margin-top: 24px;
+  position: relative;
+  align-self: flex-start;
+}
+
+.hero-quote-floral-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 549 / 305;
+  display: flex;
+  align-items: center;
+}
+
+.hero-quote-floral-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 4px 14px rgba(45, 25, 10, 0.12));
+}
+
+.hero-quote-floral-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-left: 28%;
+  padding-right: 7%;
+  padding-top: 15%;
+  padding-bottom: 5%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-quote-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+  line-height: 1.42;
+  color: #2b1810;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.hero-quote-author {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(0.84rem, 1.15vw, 0.98rem);
+  color: #4a2e1b;
+  text-align: right;
+  margin-top: 6px;
+  margin-bottom: 0;
+  padding-right: 14px;
+}
+
+/* Hero Right: Framed Vintage Illustration */
+.hero-visual-frame {
+  position: relative;
+  padding: 16px;
+  background-color: var(--color-parchment-card);
+  border: 1px solid var(--color-muted-gold);
+  box-shadow: 
+    0 12px 36px rgba(53, 37, 30, 0.18),
+    inset 0 0 0 3px var(--color-ivory),
+    inset 0 0 0 4px var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  max-width: 617px;
+  margin: 0 auto;
+  justify-self: center;
+}
+
+/* Vintage Wax Seal Stamps */
+.wax-stamp {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 16px rgba(45, 25, 15, 0.44)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+  transition: transform 0.4s ease;
+}
+
+/* Gold rose stamp: upper-left corner of photograph, slightly overlapping border */
+.wax-stamp-rose {
+  top: -26px;
+  left: -26px;
+  width: clamp(75px, 16vw, 106px);
+  height: auto;
+  aspect-ratio: 1;
+  z-index: 4;
+  transform: rotate(-5deg);
+}
+
+/* Copper butterfly stamp: lower-right corner of photograph, slightly overlapping border */
+.wax-stamp-butterfly-corner {
+  bottom: -28px;
+  right: -28px;
+  width: clamp(75px, 16vw, 106px);
+  height: auto;
+  aspect-ratio: 1;
+  z-index: 4;
+  transform: rotate(6deg);
+}
+
+/* ==========================================================================
+   HEADING DECORATIVE VINTAGE STICKERS
+   ========================================================================== */
+.beyond-title-anchor,
+.collection-title-anchor,
+.prologue-title-anchor {
+  position: relative;
+  display: table;
+  margin: 0 auto;
+  text-align: center;
+  clear: both;
+}
+
+.shelf-title-with-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Pocket Watch with Burgundy Roses (Task 1) */
+.heading-sticker-watch {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 82px;
+  width: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 3px 8px rgba(45, 25, 15, 0.25));
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Antique Books with Flowers (Task 3) */
+.heading-sticker-floral-books {
+  position: absolute;
+  left: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Vintage Camera (A World Between the Pages) */
+.heading-sticker-camera {
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  transform: translateY(-50%);
+  height: 68px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(45, 30, 15, 0.22));
+  vertical-align: middle;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Tea With Books */
+.heading-sticker-tea {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(50, 30, 15, 0.22));
+  vertical-align: middle;
+  user-select: none;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(101, 68, 47, 0.4);
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.hero-visual-frame:hover .hero-image {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   FEATURED BOOK CAROUSEL (Infinite Seamless Horizontal Marquee)
+   ========================================================================== */
+.carousel-section {
+  padding: 60px 0 40px 0;
+  border-bottom: none;
+  background: rgba(233, 217, 189, 0.28);
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-header {
+  text-align: center;
+  margin-bottom: 36px;
+  padding: 0 20px;
+}
+
+.carousel-outer {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 24px 0 32px 0;
+}
+
+/* Side gradient vignettes for seamless edge fading */
+.carousel-outer::before,
+.carousel-outer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.carousel-outer::before {
+  left: 0;
+  background: linear-gradient(to right, var(--color-ivory) 15%, transparent 100%);
+}
+
+.carousel-outer::after {
+  right: 0;
+  background: linear-gradient(to left, var(--color-ivory) 15%, transparent 100%);
+}
+
+.carousel-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+  gap: 28px;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Carousel Book Card (Purely Decorative Showcase, Continuous Motion) */
+.carousel-card {
+  width: 180px;
+  flex-shrink: 0;
+  background: transparent;
+  cursor: default;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  user-select: none;
+  pointer-events: none;
+}
+
+.carousel-cover-container {
+  width: 180px;
+  height: 270px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--color-border-ornament);
+  box-shadow: 
+    -3px 0 6px rgba(0, 0, 0, 0.25),
+    0 8px 18px rgba(53, 37, 30, 0.16);
+  background-color: var(--color-espresso);
+}
+
+.carousel-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s ease;
+}
+
+.book-spine-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  background: linear-gradient(to right, rgba(0,0,0,0.5) 0%, rgba(255,255,255,0.1) 40%, rgba(0,0,0,0.3) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.carousel-meta {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.carousel-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carousel-author {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   PAGE 1 — EXPLORE YOUR FANTASIES BANNER & PROMINENT BUTTON (MODERATE SIZE)
+   ========================================================================== */
+.explore-fantasies-banner {
+  text-align: center;
+  padding: 34px 20px 48px 20px;
+  background: radial-gradient(circle at center, rgba(182, 154, 98, 0.12) 0%, rgba(243, 235, 221, 0) 70%);
+  position: relative;
+}
+
+.explore-fantasies-lead {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+.btn-explore-fantasies {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: clamp(290px, 34vw, 420px);
+  aspect-ratio: 958 / 313;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.btn-frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 6px 14px rgba(45, 25, 10, 0.26));
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.btn-frame-content {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 46px;
+  color: #24140a;
+  font-family: var(--font-heading);
+  font-size: clamp(0.92rem, 1.4vw, 1.08rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.btn-frame-text {
+  transition: color 0.35s ease;
+}
+
+.btn-fantasies-symbol {
+  display: none !important;
+}
+
+.btn-explore-fantasies:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.btn-explore-fantasies:hover .btn-frame-bg {
+  filter: drop-shadow(0 10px 22px rgba(45, 25, 10, 0.36)) drop-shadow(0 0 16px rgba(212, 175, 55, 0.42));
+}
+
+.btn-explore-fantasies:hover .btn-frame-text {
+  color: #120803;
+}
+
+.btn-explore-fantasies:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-explore-fantasies:active .btn-frame-bg {
+  filter: drop-shadow(0 3px 8px rgba(45, 25, 10, 0.3));
+}
+
+/* ==========================================================================
+   AI DISCOVERY SECTION — "Let the Pages Choose You"
+   ========================================================================== */
+.ai-discovery-section {
+  padding: 55px 36px 85px 36px;
+  border-bottom: 1px solid var(--color-border-ornament);
+  position: relative;
+}
+
+.ai-container {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.ai-catalogue-cabinet {
+  position: relative;
+  isolation: isolate;
+  background-color: #F5EFE6;
+  border: 1px solid var(--color-muted-gold);
+  box-shadow: 
+    0 18px 45px rgba(53, 37, 30, 0.12),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 4px var(--color-border-ornament);
+  padding: 48px;
+  border-radius: var(--radius-sm);
+  overflow: visible;
+}
+
+.ai-catalogue-cabinet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: 
+    linear-gradient(135deg, rgba(246, 241, 233, 0.78) 0%, rgba(243, 237, 227, 0.70) 50%, rgba(246, 241, 233, 0.80) 100%),
+    url('../images/ornamental-parchment.jpg');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: saturate(0.68) contrast(1.03) brightness(1.02);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Explore Page Cabinet Wax Stamps */
+.cabinet-stamp {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 10px 22px rgba(45, 25, 15, 0.46)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3));
+  transition: transform 0.4s ease;
+  aspect-ratio: 1;
+  z-index: 10;
+}
+
+/* Stamp 10: Dark copper/brown floral wax seal on top-left outer corner */
+.cabinet-stamp-tl {
+  top: -38px;
+  left: -38px;
+  width: clamp(82px, 10.5vw, 126px);
+  height: auto;
+  transform: rotate(-6deg);
+}
+
+/* Stamp 15: Dark green-and-gold flower wax seal on bottom-right outer corner */
+.cabinet-stamp-br {
+  bottom: -40px;
+  right: -40px;
+  width: clamp(82px, 10.5vw, 126px);
+  height: auto;
+  transform: rotate(5deg);
+}
+
+.cabinet-title-strip {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.wizard-fieldset {
+  margin-bottom: 32px;
+  border: none;
+}
+
+.wizard-legend {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.wizard-legend-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--color-muted-gold);
+  font-size: 0.85rem;
+  color: var(--color-muted-gold);
+}
+
+.chips-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.discovery-chip {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+
+.discovery-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background-color: var(--color-parchment-light);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--color-espresso);
+  transition: var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(53, 37, 30, 0.05);
+}
+
+.chip-check {
+  font-size: 0.75rem;
+  color: transparent;
+  transition: color 0.2s ease;
+}
+
+.discovery-chip input:checked + .chip-label {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 3px 8px rgba(74, 46, 27, 0.25);
+}
+
+.discovery-chip input:checked + .chip-label .chip-check {
+  color: var(--color-muted-gold);
+}
+
+.discovery-chip:hover .chip-label {
+  border-color: var(--color-burgundy);
+  transform: translateY(-1px);
+}
+
+/* Custom Text Query Input */
+.custom-musing-input {
+  width: 100%;
+  background-color: var(--color-parchment-light);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--color-espresso);
+  outline: none;
+  transition: var(--transition-fast);
+  box-shadow: inset 0 2px 4px rgba(53, 37, 30, 0.04);
+}
+
+.custom-musing-input:focus {
+  border-color: var(--color-burgundy);
+  box-shadow: 0 0 0 2px rgba(74, 46, 27, 0.15);
+  background-color: #FFFFFF;
+}
+
+.custom-musing-input::placeholder {
+  font-style: italic;
+  color: var(--color-faded-sepia);
+}
+
+select.custom-musing-input {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a2e1b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 14px;
+  padding-right: 48px;
+}
+
+select.custom-musing-input option {
+  background-color: var(--color-parchment-light);
+  color: var(--color-espresso);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 8px 12px;
+}
+
+select.custom-musing-input option:disabled {
+  color: var(--color-faded-sepia);
+  font-style: italic;
+}
+
+.ai-action-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px dashed var(--color-border-ornament);
+}
+
+/* Consultation Animation State */
+.ai-consulting-state {
+  display: none;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.quill-animation {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 16px auto;
+  border: 2px solid var(--color-muted-gold);
+  border-top-color: var(--color-burgundy);
+  border-radius: 50%;
+  animation: spinQuill 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+}
+
+@keyframes spinQuill {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Recommendation Results Grid */
+.ai-results-panel {
+  display: none;
+  margin-top: 48px;
+  animation: fadeInParchment 0.6s ease;
+}
+
+@keyframes fadeInParchment {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ai-results-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.ai-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+/* ==========================================================================
+   SECTION 9: A LITTLE INTRODUCTION SECTION ("A World Between the Pages")
+   ========================================================================== */
+.intro-section {
+  position: relative;
+  overflow: hidden;
+  padding: 85px 36px;
+  border-top: 1px solid var(--color-border-ornament);
+  background: radial-gradient(circle at center, rgba(255, 252, 245, 0.7) 0%, rgba(243, 235, 221, 0.4) 100%);
+}
+
+.intro-container {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Elongated Vintage White Lily Corner Decoration (Task 2) */
+.corner-white-lily {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: clamp(220px, 26vw, 360px);
+  height: auto;
+  max-height: 480px;
+  object-fit: contain;
+  object-position: bottom right;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+}
+
+.drop-cap-paragraph {
+  font-size: 1.28rem;
+  line-height: 1.85;
+  color: var(--color-espresso);
+  text-align: justify;
+  margin-top: 24px;
+}
+
+.drop-cap {
+  float: left;
+  font-family: var(--font-gothic);
+  font-size: 3.8rem;
+  line-height: 0.8;
+  padding-top: 4px;
+  padding-right: 12px;
+  padding-bottom: 2px;
+  color: var(--color-burgundy);
+  filter: drop-shadow(1px 2px 2px rgba(182, 154, 98, 0.4));
+}
+
+.intro-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--color-border-ornament);
+}
+
+.pillar-item {
+  text-align: center;
+  padding: 16px;
+}
+
+.pillar-icon {
+  font-size: 1.8rem;
+  color: var(--color-muted-gold);
+  margin-bottom: 10px;
+}
+
+.pillar-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 6px;
+}
+
+.pillar-text {
+  font-size: 0.95rem;
+  color: var(--color-vintage-brown);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   SECTION 10: FEATURED GENRES ("Explore the Literary World")
+   ========================================================================== */
+.genres-section {
+  padding: 85px 36px;
+  border-bottom: 1px solid var(--color-border-ornament);
+}
+
+.genres-container {
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.genres-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.genres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 26px;
+}
+
+.genre-card {
+  background-color: var(--color-parchment-card);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  padding: 30px 26px;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-vintage);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.genre-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, transparent, var(--color-muted-gold), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.genre-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-muted-gold);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--color-muted-gold);
+  background-color: var(--color-parchment-light);
+}
+
+.genre-card:hover::before {
+  opacity: 1;
+}
+
+.genre-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.genre-sigil {
+  font-size: 1.8rem;
+  color: var(--color-burgundy);
+  line-height: 1;
+}
+
+.genre-count {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-muted-gold);
+  font-weight: 600;
+}
+
+.genre-name {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 8px;
+}
+
+.genre-desc {
+  font-size: 1rem;
+  color: var(--color-ink-subtle);
+  line-height: 1.55;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.genre-explore-link {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-fast);
+}
+
+.genre-card:hover .genre-explore-link {
+  color: var(--color-espresso);
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   SECTION 11: PERSONALIZED BOOK RECOMMENDATIONS ("Handpicked for Your Reading Soul")
+   ========================================================================== */
+.recommendations-section {
+  padding: 85px 36px;
+  border-bottom: 1px solid var(--color-border-ornament);
+  background: rgba(243, 235, 221, 0.4);
+}
+
+.recommendations-container {
+  max-width: 1380px;
+  margin: 0 auto;
+}
+
+.rec-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.rec-header .section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+  font-weight: 600;
+  color: var(--color-burgundy);
+  margin-bottom: 14px;
+  line-height: 1.25;
+}
+
+.rec-header .section-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  max-width: 680px;
+  line-height: 1.65;
+  margin: 0 auto 16px auto;
+}
+
+/* Filter Nav Bar */
+.filter-tabs-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 auto 40px auto;
+  max-width: 1120px;
+}
+
+.filter-tab {
+  background-color: var(--color-parchment-light);
+  border: 1px solid var(--color-border-ornament);
+  padding: 8px 18px;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  color: var(--color-espresso);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  user-select: none;
+}
+
+.filter-tab.active,
+.filter-tab:hover {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  border-color: var(--color-gold-dark);
+  box-shadow: 0 2px 8px rgba(92, 26, 26, 0.25);
+}
+
+/* Book Cards Grid */
+.book-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 30px;
+}
+
+/* Universal Antique Book Card */
+.book-card {
+  background-color: var(--color-parchment-card);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition-smooth);
+  box-shadow: var(--shadow-vintage);
+  position: relative;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-muted-gold);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--color-muted-gold);
+}
+
+/* AI Recommendation Header Bar & Match Badge */
+.book-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(182, 154, 98, 0.28);
+}
+
+.book-card-header .book-card-genre-pill {
+  margin-bottom: 0;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-burgundy);
+}
+
+.book-card-match-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-muted-gold);
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(43, 27, 23, 0.15);
+  margin-left: auto;
+}
+
+.book-card-match-badge .badge-dot {
+  color: var(--color-gold-light);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+.book-card-inner {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.book-card-cover-wrap {
+  width: 105px;
+  height: 158px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--color-border-ornament);
+  box-shadow: -2px 0 5px rgba(0,0,0,0.18), 0 4px 10px rgba(53, 37, 30, 0.12);
+  position: relative;
+  cursor: pointer;
+}
+
+.book-card-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.book-card:hover .book-card-cover {
+  transform: scale(1.04);
+}
+
+.book-card-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card-genre-pill {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-burgundy);
+  margin-bottom: 4px;
+}
+
+.book-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  line-height: 1.25;
+  margin-bottom: 4px;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.book-card-title:hover {
+  color: var(--color-burgundy);
+}
+
+.book-card-author {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 6px;
+  overflow-wrap: break-word;
+}
+
+/* Clean, compact Victorian rating line: ★ 4.5/5 · 18K ratings · Google Books (Demo) */
+.book-card-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--color-vintage-brown);
+  margin-top: auto;
+  margin-bottom: 4px;
+  word-break: break-word;
+}
+
+.book-card-rating .rating-star {
+  color: var(--color-gold-dark);
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.book-card-rating .rating-val {
+  font-weight: 600;
+  color: var(--color-espresso);
+  letter-spacing: 0.01em;
+}
+
+.book-card-rating .rating-sep {
+  color: var(--color-border-ornament);
+  font-size: 0.75rem;
+  user-select: none;
+  opacity: 0.85;
+}
+
+.book-card-rating .rating-count {
+  color: var(--color-vintage-brown);
+}
+
+.book-card-rating .rating-source {
+  color: var(--color-espresso);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.book-card-rating .rating-demo-tag {
+  color: var(--color-vintage-brown);
+  font-style: italic;
+  font-size: 0.73rem;
+  font-weight: 400;
+  opacity: 0.82;
+}
+
+.book-card-desc {
+  font-size: 0.95rem;
+  color: var(--color-ink-subtle);
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+/* Memorable Authentic Book Quote Display for Curated Collection */
+.book-card-quote {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-ink-subtle);
+  line-height: 1.55;
+  margin-top: 4px;
+  margin-bottom: 16px;
+  padding: 0 2px;
+  flex: 1;
+  overflow-wrap: break-word;
+  word-break: normal;
+  display: block;
+}
+
+.book-card-quote.fallback-teaser {
+  font-style: normal;
+}
+
+.book-card-rationale {
+  background-color: rgba(182, 154, 98, 0.12);
+  border-left: 2px solid var(--color-muted-gold);
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 14px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* THE TEA ☕ — Engaging Story Teaser Box */
+.book-card-tea {
+  background: linear-gradient(135deg, rgba(255, 252, 245, 0.95) 0%, rgba(246, 238, 224, 0.85) 100%);
+  border: 1px solid rgba(182, 154, 98, 0.35);
+  border-left: 3px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 1px 3px rgba(43, 27, 23, 0.04);
+  flex: 1;
+}
+
+.book-card-tea .tea-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--color-burgundy);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.book-card-tea .tea-text {
+  font-family: var(--font-body);
+  font-size: 0.91rem;
+  line-height: 1.48;
+  color: var(--color-espresso);
+  font-style: italic;
+  margin: 0;
+}
+
+.book-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border-ornament);
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-icon-save {
+  background: transparent;
+  border: 1px solid var(--color-border-ornament);
+  color: var(--color-vintage-brown);
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.btn-icon-save:hover,
+.btn-icon-save.saved {
+  color: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  background-color: rgba(74, 46, 27, 0.08);
+}
+
+/* ==========================================================================
+   BLIND DATE WITH A BOOK (Serendipitous Mystery Tome Feature)
+   ========================================================================== */
+.blind-date-section {
+  margin-top: 54px;
+  padding-top: 36px;
+  border-top: 1px dashed var(--color-border-ornament);
+  animation: fadeInParchment 0.6s ease;
+}
+
+.blind-date-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.blind-date-card {
+  background: var(--color-parchment-light);
+  border: 1px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    0 16px 40px rgba(53, 37, 30, 0.14),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 4px var(--color-border-ornament);
+  padding: 38px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blind-date-card-inner {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+/* Left Column: Wrapped Book Parcel */
+.blind-date-parcel-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
+}
+
+.blind-date-parcel {
+  width: 220px;
+  height: 310px;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 
+    -5px 0 12px rgba(0, 0, 0, 0.28),
+    0 16px 36px rgba(53, 37, 30, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  user-select: none;
+}
+
+.blind-date-parcel:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 
+    -6px 0 16px rgba(0, 0, 0, 0.32),
+    0 22px 42px rgba(53, 37, 30, 0.36);
+}
+
+/* Antique Kraft Parchment Background */
+.parchment-layer {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse at 50% 40%, rgba(255, 248, 230, 0.35) 0%, transparent 75%),
+    linear-gradient(135deg, #DECCA6 0%, #CEB88E 45%, #B79563 100%);
+  border: 2px solid #8F7246;
+  box-shadow: inset 0 0 30px rgba(90, 60, 35, 0.25);
+  transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+.blind-date-parcel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: linear-gradient(to right, rgba(40, 20, 10, 0.5) 0%, rgba(255, 255, 255, 0.1) 40%, rgba(0, 0, 0, 0.25) 100%);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Twine / String */
+.twine-v {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(45deg, #6B492B, #6B492B 3px, #9E7850 3px, #9E7850 6px);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.twine-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 5px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(45deg, #6B492B, #6B492B 3px, #9E7850 3px, #9E7850 6px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+/* Burgundy Wax Seal */
+.blind-date-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #8B1B2C 0%, #63121F 65%, #3D0911 100%);
+  box-shadow: 
+    0 6px 16px rgba(35, 8, 12, 0.6),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.22),
+    inset 0 0 8px rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  border: 1px solid #9E2638;
+  animation: sealStamp 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.wax-seal-symbol {
+  font-size: 1.85rem;
+  color: #EAD5AB;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85), 0 -1px 1px rgba(255, 255, 255, 0.3);
+  line-height: 1;
+}
+
+.blind-date-parcel-tag {
+  position: absolute;
+  bottom: 18px;
+  right: 14px;
+  background: #F4E8D1;
+  border: 1px solid #8F7246;
+  color: #4A2E1B;
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 7;
+  transform: rotate(-3deg);
+  border-radius: 2px;
+}
+
+/* Unwrapping Animation */
+.blind-date-parcel.is-unwrapping .blind-date-wax-seal {
+  animation: sealCrack 0.5s ease forwards;
+}
+
+.blind-date-parcel.is-unwrapping .twine-h,
+.blind-date-parcel.is-unwrapping .twine-v {
+  animation: twineSnap 0.45s ease forwards;
+}
+
+.blind-date-parcel.is-unwrapping .parchment-layer {
+  animation: parchmentUnfold 0.55s ease forwards;
+}
+
+@keyframes sealCrack {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  35% { transform: translate(-50%, -50%) scale(1.22) rotate(-8deg); opacity: 1; filter: drop-shadow(0 0 8px rgba(182, 154, 98, 0.8)); }
+  100% { transform: translate(-50%, -50%) scale(0.5) rotate(20deg); opacity: 0; }
+}
+
+@keyframes twineSnap {
+  0% { opacity: 1; }
+  40% { opacity: 0.8; transform: scale(1.1); }
+  100% { opacity: 0; }
+}
+
+@keyframes parchmentUnfold {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.04) rotateY(15deg); filter: brightness(1.1); }
+  100% { transform: scale(1.02); opacity: 0; }
+}
+
+@keyframes sealStamp {
+  0% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Revealed Book Cover Frame */
+.blind-date-revealed-cover-wrap {
+  width: 220px;
+  height: 310px;
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 
+    -5px 0 12px rgba(0, 0, 0, 0.28),
+    0 16px 36px rgba(53, 37, 30, 0.3);
+  border: 1px solid var(--color-border-ornament);
+  animation: fadeInCover 0.5s ease-out;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.blind-date-revealed-cover-wrap:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    -6px 0 16px rgba(0, 0, 0, 0.32),
+    0 20px 42px rgba(53, 37, 30, 0.38);
+}
+
+.blind-date-revealed-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@keyframes fadeInCover {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Right Column: Dossier Information */
+.blind-date-dossier-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.blind-date-dossier-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.blind-date-dossier-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-espresso);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.blind-date-revealed-title {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+  line-height: 1.25;
+  transition: color var(--transition-fast);
+}
+
+.blind-date-revealed-title:hover {
+  color: var(--color-burgundy);
+}
+
+.blind-date-revealed-author {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 10px;
+}
+
+.blind-date-rating {
+  margin-bottom: 16px;
+}
+
+.blind-date-clues {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blind-date-clue {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--color-espresso);
+  background: rgba(233, 217, 189, 0.42);
+  border: 1px solid var(--color-border-ornament);
+  border-left: 3px solid var(--color-muted-gold);
+  padding: 10px 14px;
+  border-radius: 2px;
+}
+
+.clue-bullet {
+  color: var(--color-burgundy);
+  font-size: 0.85rem;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.clue-body strong {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--color-burgundy);
+}
+
+.blind-date-revealed-synopsis {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--color-ink-subtle);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  background: rgba(233, 217, 189, 0.35);
+  border-left: 3px solid var(--color-muted-gold);
+  padding: 12px 16px;
+  border-radius: 2px;
+}
+
+.blind-date-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.blind-date-save-btn.saved {
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+  border-color: var(--color-burgundy);
+}
+
+.blind-date-save-btn.saved:hover {
+  background: var(--color-burgundy-dark);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .blind-date-parcel.is-unwrapping .blind-date-wax-seal,
+  .blind-date-parcel.is-unwrapping .twine-h,
+  .blind-date-parcel.is-unwrapping .twine-v,
+  .blind-date-parcel.is-unwrapping .parchment-layer,
+  .blind-date-revealed-cover-wrap {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .blind-date-card {
+    padding: 24px 18px;
+  }
+  .blind-date-card-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    text-align: center;
+  }
+  .blind-date-dossier-col {
+    align-items: center;
+  }
+  .blind-date-clues {
+    text-align: left;
+    width: 100%;
+  }
+  .blind-date-actions {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   BEYOND THE WRITTEN PAGE (Three Curiosities: Doors & Interactive Modals)
+   ========================================================================== */
+.beyond-page-section {
+  padding: 60px 24px 70px 24px;
+  position: relative;
+  background: transparent;
+}
+
+.beyond-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.beyond-page-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.beyond-page-header .section-subtitle {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--color-vintage-brown);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* Three Horizontal Doors Grid */
+.beyond-doors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+.beyond-door-card {
+  position: relative;
+  isolation: isolate;
+  background-color: #F8F5EF;
+  border: 1px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    0 10px 28px rgba(53, 37, 30, 0.09),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 3.5px var(--color-border-ornament);
+  padding: 34px 28px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  user-select: none;
+  overflow: hidden;
+}
+
+.beyond-door-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+.beyond-door-card:hover::after {
+  transform: scale(1.035);
+}
+
+/* Door I: Blind Date With a Book — Attachment 1: Pink Lotus Wallpaper */
+#doorBlindDate::after {
+  background-image: 
+    radial-gradient(ellipse at 50% 50%, rgba(250, 247, 242, 0.60) 0%, rgba(248, 244, 238, 0.40) 55%, rgba(246, 240, 232, 0.16) 100%),
+    url('../images/door-lotus.jpg');
+  background-position: center 25%;
+  filter: contrast(1.03) brightness(1.01);
+}
+
+/* Door II: The Literary Mirror — Attachment 2: Dreamy Garden Scenery Wallpaper */
+#doorLiteraryMirror::after {
+  background-image: 
+    radial-gradient(ellipse at 50% 50%, rgba(248, 246, 242, 0.56) 0%, rgba(246, 243, 238, 0.36) 55%, rgba(244, 239, 232, 0.12) 100%),
+    url('../images/door-garden.jpg');
+  background-position: center center;
+  filter: contrast(1.04) brightness(1.01);
+}
+
+/* Door III: The Bookish Apothecary — Pink Butterfly & Floral Wallpaper */
+#doorBookishApothecary {
+  background-image: url('../images/door-butterfly.jpg');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+#doorBookishApothecary::after {
+  background-image: url('../images/door-butterfly.jpg');
+  background-size: 100% 100%;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: contrast(1.05) brightness(0.99);
+}
+
+.beyond-door-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--color-muted-gold), transparent);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.beyond-door-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--color-burgundy);
+  box-shadow: 
+    0 20px 42px rgba(53, 37, 30, 0.18),
+    0 0 22px rgba(182, 154, 98, 0.25),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 3.5px rgba(122, 21, 38, 0.45);
+}
+
+.beyond-door-card:hover::before {
+  opacity: 1;
+  background: linear-gradient(90deg, transparent, var(--color-burgundy), transparent);
+}
+
+.beyond-door-card:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 3px;
+}
+
+.door-card-badge {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-burgundy);
+  background: rgba(122, 21, 38, 0.07);
+  border: 1px solid rgba(122, 21, 38, 0.22);
+  padding: 2px 9px;
+  border-radius: 2px;
+}
+
+.door-card-icon-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 22px;
+  height: 84px;
+}
+
+.door-card-svg {
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: drop-shadow(0 4px 6px rgba(53, 37, 30, 0.16));
+}
+
+.beyond-door-card:hover .door-card-svg {
+  transform: scale(1.08) rotate(1deg);
+  filter: drop-shadow(0 6px 10px rgba(122, 21, 38, 0.22));
+}
+
+.door-card-body {
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.door-card-tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  margin-bottom: 6px;
+}
+
+.door-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 12px;
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.beyond-door-card:hover .door-card-title {
+  color: var(--color-burgundy);
+}
+
+.door-card-desc {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  line-height: 1.55;
+  margin-bottom: 22px;
+}
+
+.door-card-action {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-border-ornament);
+  margin-top: auto;
+}
+
+.door-action-text {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-burgundy);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.door-arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.beyond-door-card:hover .door-action-text {
+  color: var(--color-burgundy-dark);
+}
+
+.beyond-door-card:hover .door-arrow {
+  transform: translateX(4px);
+}
+
+/* Beyond Modals Common Customizations */
+.beyond-modal-backdrop {
+  /* Inherits .modal-backdrop fixed fullscreen styling */
+}
+
+.beyond-modal-window {
+  max-width: 880px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 38px 44px;
+  position: relative;
+}
+
+/* ==========================================================================
+   BEYOND THE WRITTEN PAGE — MODAL WINDOW BACKGROUNDS & REFINEMENTS
+   ========================================================================== */
+
+/* Door I Modal: Blind Date With a Book (Pink Lotus Wallpaper) */
+#blindDateModal .beyond-modal-window {
+  background-color: #FAF4EB;
+  background-image: 
+    linear-gradient(135deg, rgba(253, 249, 247, 0.28) 0%, rgba(248, 242, 242, 0.16) 100%),
+    url('../images/popup-lotus.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#blindDateModal .blind-date-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 0 0 0;
+  overflow: visible;
+}
+
+#blindDateModal .blind-date-clue {
+  background: rgba(254, 250, 248, 0.78);
+  border: 1px solid rgba(182, 154, 98, 0.45);
+  border-left: 3px solid var(--color-burgundy);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+#blindDateModal .blind-date-revealed-synopsis {
+  background: rgba(254, 250, 248, 0.78);
+  border-left: 3px solid var(--color-burgundy);
+  border-top: 1px solid rgba(182, 154, 98, 0.35);
+  border-right: 1px solid rgba(182, 154, 98, 0.35);
+  border-bottom: 1px solid rgba(182, 154, 98, 0.35);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+/* Door II Modal: The Literary Mirror (Lavender-Purple Floral Wallpaper) */
+#literaryMirrorModal .beyond-modal-window {
+  background-color: #F8F4F8;
+  background-image: 
+    linear-gradient(135deg, rgba(251, 248, 252, 0.28) 0%, rgba(246, 242, 248, 0.16) 100%),
+    url('../images/popup-lavender.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#literaryMirrorModal .mirror-choice-btn {
+  background: rgba(253, 249, 253, 0.78);
+  border: 1px solid rgba(182, 154, 98, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+#literaryMirrorModal .mirror-choice-btn:hover {
+  background: rgba(246, 238, 248, 0.94);
+  border-color: var(--color-burgundy);
+  transform: translateX(5px);
+}
+
+#literaryMirrorModal .mirror-identity-card {
+  background: rgba(253, 249, 253, 0.88);
+  border: 2px solid var(--color-muted-gold);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* Door III Modal: The Bookish Apothecary (Muted Blush-Pink Flower Wallpaper) */
+#bookishApothecaryModal .beyond-modal-window {
+  background-color: #FAF5F3;
+  background-image: 
+    linear-gradient(135deg, rgba(253, 249, 248, 0.28) 0%, rgba(248, 242, 242, 0.16) 100%),
+    url('../images/popup-flower.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#bookishApothecaryModal .apothecary-mood-card {
+  background: rgba(254, 250, 249, 0.76);
+  border: 1px solid rgba(182, 154, 98, 0.45);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+#bookishApothecaryModal .apothecary-mood-card:hover {
+  background: rgba(250, 240, 242, 0.92);
+  border-color: var(--color-burgundy);
+  transform: translateY(-2px);
+}
+
+#bookishApothecaryModal .apothecary-mood-card.selected {
+  background: rgba(248, 236, 240, 0.95);
+  border-color: var(--color-burgundy);
+  box-shadow: 
+    0 8px 20px rgba(122, 21, 38, 0.15),
+    inset 0 0 0 1px var(--color-burgundy);
+}
+
+#bookishApothecaryModal .apothecary-prescription-card {
+  background: rgba(254, 250, 249, 0.88);
+  border: 1px solid var(--color-muted-gold);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.beyond-modal-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.beyond-modal-header .section-title {
+  font-size: 2rem;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+
+.beyond-modal-header .section-subtitle {
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--color-vintage-brown);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   THE LITERARY MIRROR QUIZ & IDENTITY CARD
+   ========================================================================== */
+.mirror-modal-content {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mirror Intro View */
+.mirror-intro-box {
+  text-align: center;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInParchment 0.45s ease;
+}
+
+.mirror-intro-quote {
+  font-family: var(--font-body);
+  font-size: 1.22rem;
+  font-style: italic;
+  color: var(--color-espresso);
+  max-width: 620px;
+  margin: 0 auto 16px auto;
+  line-height: 1.6;
+}
+
+.mirror-intro-text {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  color: var(--color-vintage-brown);
+  max-width: 640px;
+  margin: 0 auto 28px auto;
+  line-height: 1.6;
+}
+
+/* Mirror Quiz Question View */
+.mirror-quiz-box {
+  animation: fadeInParchment 0.4s ease;
+  width: 100%;
+}
+
+.mirror-progress-bar-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--color-border-ornament);
+}
+
+.mirror-progress-step {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  font-weight: 700;
+}
+
+.mirror-progress-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.mirror-progress-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--color-muted-gold);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.mirror-progress-dot.active {
+  background: var(--color-burgundy);
+  border-color: var(--color-burgundy);
+  box-shadow: 0 0 6px rgba(122, 21, 38, 0.5);
+  transform: scale(1.15);
+}
+
+.mirror-progress-dot.completed {
+  background: var(--color-muted-gold);
+  border-color: var(--color-muted-gold);
+}
+
+.mirror-question-title {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  color: var(--color-burgundy);
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.mirror-question-prompt {
+  font-family: var(--font-body);
+  font-size: 1.22rem;
+  font-style: italic;
+  color: var(--color-espresso);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+.mirror-choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mirror-choice-btn {
+  background: rgba(239, 230, 213, 0.5);
+  border: 1px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: all 0.28s ease;
+  font-family: var(--font-body);
+  color: var(--color-espresso);
+}
+
+.mirror-choice-btn:hover {
+  background: rgba(233, 217, 189, 0.95);
+  border-color: var(--color-burgundy);
+  transform: translateX(5px);
+  box-shadow: 0 4px 14px rgba(53, 37, 30, 0.12);
+}
+
+.mirror-choice-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--color-muted-gold);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  background: var(--color-ivory);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.mirror-choice-btn:hover .mirror-choice-letter {
+  background: var(--color-burgundy);
+  color: var(--color-ivory);
+  border-color: var(--color-burgundy);
+}
+
+.mirror-choice-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--color-espresso);
+}
+
+/* Mirror Result Identity Card */
+.mirror-result-box {
+  animation: fadeInParchment 0.5s ease;
+  width: 100%;
+}
+
+.mirror-identity-card {
+  background: var(--color-parchment-light);
+  border: 2px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    0 16px 40px rgba(53, 37, 30, 0.14),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 4px var(--color-border-ornament);
+  padding: 36px 38px;
+  position: relative;
+  text-align: center;
+}
+
+.mirror-card-dossier-tag {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.mirror-card-archetype {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.mirror-card-emblem {
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+}
+
+.mirror-card-desc {
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--color-espresso);
+  max-width: 680px;
+  margin: 0 auto 24px auto;
+  font-style: italic;
+  background: rgba(233, 217, 189, 0.35);
+  border-left: 3px solid var(--color-muted-gold);
+  border-right: 3px solid var(--color-muted-gold);
+  padding: 14px 20px;
+  border-radius: 2px;
+}
+
+.mirror-card-genres-section {
+  margin-bottom: 24px;
+}
+
+.mirror-card-genres-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-vintage-brown);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.mirror-card-genres-pills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mirror-genre-pill {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-burgundy);
+  background: rgba(122, 21, 38, 0.07);
+  border: 1px solid rgba(122, 21, 38, 0.28);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.mirror-card-motto {
+  margin: 22px auto;
+  max-width: 620px;
+  border-top: 1px dashed var(--color-border-ornament);
+  border-bottom: 1px dashed var(--color-border-ornament);
+  padding: 16px 20px;
+}
+
+.mirror-motto-quote {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-style: italic;
+  color: var(--color-espresso);
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.mirror-motto-cite {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--color-burgundy);
+  font-weight: 700;
+  display: block;
+}
+
+.mirror-actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   THE BOOKISH APOTHECARY (Mood Remedy & Vintage Prescription)
+   ========================================================================== */
+.apothecary-modal-content {
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mood Selection View */
+.apothecary-select-box {
+  animation: fadeInParchment 0.45s ease;
+  width: 100%;
+}
+
+.apothecary-select-instruction {
+  text-align: center;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--color-vintage-brown);
+  margin-bottom: 24px;
+}
+
+.apothecary-moods-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.apothecary-mood-card {
+  background: rgba(239, 230, 213, 0.48);
+  border: 1px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  transition: all 0.28s ease;
+  user-select: none;
+}
+
+.apothecary-mood-card:hover {
+  background: rgba(233, 217, 189, 0.88);
+  border-color: var(--color-burgundy);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(53, 37, 30, 0.1);
+}
+
+.apothecary-mood-card.selected {
+  background: rgba(233, 217, 189, 0.98);
+  border-color: var(--color-burgundy);
+  box-shadow: 
+    0 8px 20px rgba(122, 21, 38, 0.15),
+    inset 0 0 0 1px var(--color-burgundy);
+}
+
+.apothecary-mood-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-muted-gold);
+  background: var(--color-ivory);
+  margin-top: 2px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.apothecary-mood-card.selected .apothecary-mood-radio {
+  border-color: var(--color-burgundy);
+  background: var(--color-burgundy);
+}
+
+.apothecary-mood-radio::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ivory);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.apothecary-mood-card.selected .apothecary-mood-radio::after {
+  opacity: 1;
+}
+
+.apothecary-mood-info {
+  flex-grow: 1;
+}
+
+.apothecary-mood-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+
+.apothecary-mood-card.selected .apothecary-mood-title {
+  color: var(--color-burgundy);
+}
+
+.apothecary-mood-subtext {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  line-height: 1.4;
+}
+
+.apothecary-action-row {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.btn-prescribe {
+  padding: 12px 32px;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+}
+
+.btn-prescribe:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(40%);
+}
+
+/* Vintage Parchment Prescription Card */
+.apothecary-result-box {
+  animation: fadeInParchment 0.5s ease;
+  width: 100%;
+}
+
+.apothecary-prescription-card {
+  background: var(--color-parchment-light);
+  border: 1px solid var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  box-shadow: 
+    0 16px 40px rgba(53, 37, 30, 0.14),
+    inset 0 0 0 2px var(--color-ivory),
+    inset 0 0 0 4px var(--color-border-ornament);
+  padding: 34px 38px;
+  position: relative;
+}
+
+.apothecary-rx-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-muted-gold);
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.apothecary-rx-symbol {
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  line-height: 1;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.apothecary-rx-meta {
+  text-align: right;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--color-vintage-brown);
+  text-transform: uppercase;
+}
+
+.apothecary-rx-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  background: rgba(122, 21, 38, 0.08);
+  border: 1px solid rgba(122, 21, 38, 0.28);
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.apothecary-book-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.apothecary-book-cover-wrap {
+  width: 170px;
+  height: 245px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 
+    -4px 0 10px rgba(0, 0, 0, 0.22),
+    0 12px 28px rgba(53, 37, 30, 0.28);
+  border: 1px solid var(--color-border-ornament);
+  position: relative;
+}
+
+.apothecary-book-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.apothecary-book-title {
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  margin-bottom: 4px;
+  line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+.apothecary-book-title:hover {
+  color: var(--color-burgundy);
+  cursor: pointer;
+}
+
+.apothecary-book-author {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 8px;
+}
+
+.apothecary-book-rating {
+  margin-bottom: 12px;
+}
+
+.apothecary-book-desc {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-style: italic;
+  color: var(--color-espresso);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+/* Recommended Dosage Section */
+.apothecary-dosage-box {
+  background: rgba(233, 217, 189, 0.42);
+  border: 1px solid var(--color-border-ornament);
+  border-left: 3.5px solid var(--color-burgundy);
+  padding: 14px 18px;
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+.apothecary-dosage-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-burgundy);
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.apothecary-dosage-text {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: var(--color-espresso);
+  line-height: 1.55;
+}
+
+/* Apothecary Action Buttons */
+.apothecary-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px dashed var(--color-border-ornament);
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .beyond-doors-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .beyond-modal-window {
+    padding: 28px 20px;
+  }
+  .apothecary-moods-grid {
+    grid-template-columns: 1fr;
+  }
+  .apothecary-book-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .apothecary-actions-row {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   SECTION 12: FOOTER (Deep Espresso & Burgundy Victorian Colophon)
+   ========================================================================== */
+.site-footer {
+  background: linear-gradient(180deg, var(--color-espresso) 0%, var(--color-burgundy-dark) 100%);
+  color: var(--color-ivory);
+  border-top: 2px solid var(--color-muted-gold);
+  padding: 75px 36px 36px 36px;
+  position: relative;
+}
+
+.footer-container {
+  max-width: 1340px;
+  margin: 0 auto;
+}
+
+.footer-main-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 48px;
+  margin-bottom: 50px;
+}
+
+.footer-col-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.footer-logo-img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.footer-brand-title {
+  font-family: var(--font-gothic);
+  font-size: 2rem;
+  color: var(--color-gold-light);
+  line-height: 1;
+}
+
+.footer-text {
+  font-size: 0.96rem;
+  color: rgba(243, 235, 221, 0.78);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.footer-col-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+  margin-bottom: 18px;
+  letter-spacing: 0.05em;
+  position: relative;
+  display: inline-block;
+}
+
+.footer-col-title::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 32px;
+  height: 1px;
+  background-color: var(--color-muted-gold);
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-link {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: rgba(243, 235, 221, 0.82);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-link:hover {
+  color: var(--color-gold-light);
+  transform: translateX(4px);
+}
+
+/* Literary Dispatch Newsletter */
+.dispatch-box {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(182, 154, 98, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.dispatch-input-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dispatch-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(182, 154, 98, 0.35);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.dispatch-input:focus {
+  border-color: var(--color-muted-gold);
+}
+
+/* Colophon Bottom Bar */
+.footer-colophon-bar {
+  padding-top: 28px;
+  border-top: 1px solid rgba(182, 154, 98, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.88rem;
+  color: rgba(243, 235, 221, 0.65);
+}
+
+.colophon-quote {
+  font-style: italic;
+  color: var(--color-gold-light);
+}
+
+/* ==========================================================================
+   BOOK DETAIL MODAL (Antique Folio Presentation)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(25, 15, 10, 0.75);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-folio-window {
+  background-color: var(--color-ivory);
+  background-image: url('../images/parchment-bg.webp'), url('../images/parchment-bg.jpg');
+  background-size: cover;
+  border: 1px solid var(--color-muted-gold);
+  box-shadow: 
+    var(--shadow-modal),
+    0 0 0 4px var(--color-burgundy-dark),
+    0 0 0 5px var(--color-muted-gold);
+  border-radius: var(--radius-sm);
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(24px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  padding: 40px;
+}
+
+/* Book Detail Folio Modal (Cream-Beige Vintage Wallpaper with Roses) */
+#bookModal .modal-folio-window {
+  background-color: #F8F3EA;
+  background-image: 
+    linear-gradient(135deg, rgba(254, 251, 247, 0.18) 0%, rgba(249, 243, 237, 0.08) 100%),
+    url('../images/book-modal-roses.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.modal-backdrop.active .modal-folio-window {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: transparent;
+  border: 1px solid var(--color-border-ornament);
+  color: var(--color-vintage-brown);
+  font-size: 1.4rem;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  border-color: var(--color-burgundy);
+}
+
+.modal-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+}
+
+.modal-cover-wrapper {
+  position: relative;
+}
+
+.modal-cover-img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--color-border-ornament);
+  box-shadow: 
+    -4px 0 8px rgba(0, 0, 0, 0.3),
+    0 10px 24px rgba(53, 37, 30, 0.25);
+}
+
+.modal-spine-effect {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(255,255,255,0.1) 40%, rgba(0,0,0,0.4) 100%);
+  pointer-events: none;
+}
+
+.modal-meta-box {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: rgba(182, 154, 98, 0.12);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.modal-meta-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed rgba(101, 68, 47, 0.2);
+}
+
+.modal-meta-item:last-child {
+  border-bottom: none;
+}
+
+.modal-meta-label {
+  font-weight: 600;
+  color: var(--color-vintage-brown);
+}
+
+.modal-meta-value {
+  color: var(--color-espresso);
+}
+
+.modal-content-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-genre-tag {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-burgundy);
+  margin-bottom: 6px;
+}
+
+.modal-book-title {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.modal-book-author {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--color-vintage-brown);
+  margin-bottom: 18px;
+}
+
+.modal-quote-block {
+  background-color: var(--color-parchment-card);
+  border-left: 3px solid var(--color-muted-gold);
+  padding: 14px 18px;
+  font-style: italic;
+  color: var(--color-espresso);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.modal-synopsis {
+  font-size: 1.05rem;
+  color: var(--color-ink-subtle);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.modal-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.modal-tag {
+  font-size: 0.82rem;
+  background: var(--color-parchment);
+  border: 1px solid var(--color-border-ornament);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-espresso);
+}
+
+/* ==========================================================================
+   EMPTY PREFERENCE VALIDATION HINT MODAL
+   ========================================================================== */
+.validation-modal-window {
+  max-width: 520px;
+  width: 90%;
+  text-align: center;
+  padding: 44px 34px 38px;
+}
+
+.validation-modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.validation-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.85rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  margin-bottom: 14px;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+}
+
+.validation-modal-msg {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--color-espresso);
+  font-style: italic;
+  margin-bottom: 26px;
+  max-width: 440px;
+}
+
+.validation-modal-action {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.validation-modal-action .btn {
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  padding: 12px 28px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SAVED LEDGER DRAWER
+   ========================================================================== */
+.ledger-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 92vw);
+  background-color: var(--color-ivory);
+  background-image: url('../images/parchment-bg.webp'), url('../images/parchment-bg.jpg');
+  background-size: cover;
+  border-left: 2px solid var(--color-muted-gold);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.4);
+  z-index: 1005;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+}
+
+.ledger-drawer.open {
+  transform: translateX(0);
+}
+
+.ledger-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border-ornament);
+  margin-bottom: 20px;
+}
+
+.ledger-drawer-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ledger-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  background: var(--color-parchment-card);
+  border: 1px solid var(--color-border-ornament);
+  border-radius: var(--radius-sm);
+}
+
+.ledger-thumb {
+  width: 50px;
+  height: 75px;
+  object-fit: cover;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .hero-visual-frame {
+    max-width: 617px;
+    margin: 0 auto;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    padding: 12px 18px;
+  }
+
+  .landing-header-inner {
+    padding: 12px 18px;
+  }
+
+  .landing-brand {
+    gap: 12px;
+  }
+
+  .landing-brand-emblem {
+    width: auto;
+    height: 56px;
+    max-width: 66px;
+  }
+
+  .landing-brand-title {
+    font-size: 1.45rem;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background-color: var(--color-ivory);
+    flex-direction: column;
+    padding: 24px;
+    border-bottom: 2px solid var(--color-muted-gold);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-120%);
+    transition: transform 0.35s ease;
+  }
+
+  .nav-menu.mobile-open {
+    transform: translateY(0);
+  }
+
+  .nav-ornament {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: block;
+  }
+
+  .hero-section {
+    padding: 40px 20px 60px 20px;
+  }
+
+  .wax-stamp-rose {
+    width: clamp(62px, 15vw, 84px);
+    top: -16px;
+    left: -14px;
+  }
+
+  .wax-stamp-butterfly-corner {
+    width: clamp(62px, 15vw, 84px);
+    bottom: -18px;
+    right: -14px;
+  }
+
+  .cabinet-stamp-tl {
+    width: clamp(60px, 14vw, 82px);
+    top: -18px;
+    left: -14px;
+  }
+
+  .cabinet-stamp-br {
+    width: clamp(60px, 14vw, 82px);
+    bottom: -20px;
+    right: -14px;
+  }
+
+  .header-stamp-wrapper {
+    right: 16px;
+  }
+
+  .header-sticker-love {
+    width: 58px;
+    height: 58px;
+  }
+
+  .heading-sticker-watch {
+    height: 56px;
+    left: calc(100% + 12px);
+  }
+
+  .heading-sticker-floral-books {
+    height: 48px;
+    left: calc(100% + 10px);
+  }
+
+  .heading-sticker-camera {
+    height: 50px;
+    left: calc(100% + 12px);
+  }
+
+  .heading-sticker-tea {
+    height: 56px;
+  }
+
+  .corner-white-lily {
+    width: clamp(140px, 28vw, 200px);
+    opacity: 0.82;
+  }
+
+  .ai-discovery-section {
+    padding: 36px 18px 60px 18px;
+  }
+
+  .ai-catalogue-cabinet {
+    padding: 24px 18px;
+  }
+
+  .filter-tabs-wrapper {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .filter-tab {
+    padding: 6px 14px;
+    font-size: 0.88rem;
+  }
+
+  .intro-pillars {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-cover-wrapper {
+    max-width: 180px;
+    margin: 0 auto;
+  }
+
+  .footer-main-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .btn-explore-fantasies {
+    width: clamp(280px, 60vw, 380px);
+  }
+
+  .btn-frame-content {
+    padding: 0 38px;
+    font-size: 0.88rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-stamp-wrapper {
+    right: 12px;
+  }
+
+  .header-sticker-love {
+    width: 48px;
+    height: 48px;
+  }
+
+  .heading-sticker-watch {
+    height: 42px;
+    left: calc(100% + 8px);
+  }
+
+  .heading-sticker-floral-books {
+    height: 38px;
+    left: calc(100% + 8px);
+  }
+
+  .heading-sticker-camera {
+    height: 42px;
+    left: calc(100% + 8px);
+  }
+
+  .corner-white-lily {
+    width: 120px;
+    opacity: 0.75;
+  }
+
+  .btn-explore-fantasies {
+    width: clamp(260px, 88vw, 340px);
+  }
+
+  .btn-frame-content {
+    padding: 0 28px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    animation-duration: 180s !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

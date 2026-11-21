@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore &amp; Discover Books — The Gilded Page</title>
+  <meta name="description" content="Explore the full literary archives, consult the intelligent AI book recommendation oracle, and discover timeless stories tailored to your soul.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Google Fonts: UnifrakturMaguntia, Cormorant Garamond, EB Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Outer Heritage Broadside Canvas Container -->
+  <div class="site-wrapper">
+
+    <!-- ====================================================================
+         1. NAVIGATION BAR (PAGE 2)
+         ==================================================================== -->
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <!-- Official Brand Logo & Identity (Links back to Home) -->
+        <a href="index.html" class="brand-container" aria-label="The Gilded Page Home">
+          <img 
+            src="images/gilded-page-emblem.png" 
+            alt="The Gilded Page Royal Literary Seal Emblem" 
+            class="brand-emblem"
+          />
+          <div class="brand-text-block">
+            <span class="brand-title">The Gilded Page</span>
+            <span class="brand-tagline">Literary Discovery</span>
+          </div>
+        </a>
+
+        <!-- Navigation Menu Links -->
+        <nav aria-label="Main Navigation">
+          <ul class="nav-menu" id="navMenu">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
+            <li class="nav-ornament">❦</li>
+            <li class="nav-item">
+              <a href="#discover" class="nav-link">Your Next Chapter</a>
+            </li>
+
+            <li class="nav-ornament">❦</li>
+            <li class="nav-item">
+              <a href="#collection" class="nav-link">The Bookshelf</a>
+            </li>
+            <li class="nav-ornament">❦</li>
+            <li class="nav-item">
+              <a href="index.html#about" class="nav-link">Prologue &amp; About</a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Header Actions: Saved Ledger Trigger & Mobile Toggle -->
+        <div class="nav-actions">
+          <button class="ledger-trigger" id="openLedgerBtn" aria-label="Open Saved Reading Ledger">
+            <span>📖 My Bookmarks</span>
+            <span class="ledger-badge" id="ledgerCountBadge">0</span>
+          </button>
+          
+          <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         "LET THE PAGES CHOOSE YOU" — AI DISCOVERY SECTION
+         ==================================================================== -->
+    <section class="ai-discovery-section" id="discover" aria-label="AI Book Recommendation Engine">
+      <div class="ai-container">
+        
+        <div class="ai-catalogue-cabinet">
+          <!-- Vintage Wax Seals (Top-Left Copper Floral & Bottom-Right Emerald Flower) -->
+          <img 
+            src="images/wax-stamp-floral-copper.png" 
+            alt="Vintage copper floral wax seal" 
+            class="cabinet-stamp cabinet-stamp-tl"
+          />
+          <img 
+            src="images/wax-stamp-flower-emerald.png" 
+            alt="Vintage emerald flower wax seal" 
+            class="cabinet-stamp cabinet-stamp-br"
+          />
+
+          <div class="cabinet-title-strip">
+            <span class="section-tag">Written in the Stars</span>
+            <h2 class="section-title">Let the Pages Choose You</h2>
+            <p class="section-subtitle">
+              Somewhere out there, a story has your name written between its pages. Tell us what makes your heart wander, and let's find the one that's been waiting for you.
+            </p>
+            <div class="ornamental-divider">
+              <span class="ornamental-symbol">⚜</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Genres -->
+          <fieldset class="wizard-fieldset">
+            <legend class="wizard-legend">
+              <span class="wizard-legend-num">I</span> Select Your Cherished Genres
+            </legend>
+            <div class="chips-cluster">
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Romance">
+                <span class="chip-label"><span class="chip-check">✓</span> Romance</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Mystery">
+                <span class="chip-label"><span class="chip-check">✓</span> Mystery</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Thriller">
+                <span class="chip-label"><span class="chip-check">✓</span> Thriller</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Fantasy">
+                <span class="chip-label"><span class="chip-check">✓</span> Fantasy</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Science Fiction">
+                <span class="chip-label"><span class="chip-check">✓</span> Science Fiction</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Historical Fiction">
+                <span class="chip-label"><span class="chip-check">✓</span> Historical Fiction</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Classics">
+                <span class="chip-label"><span class="chip-check">✓</span> Classics</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Horror">
+                <span class="chip-label"><span class="chip-check">✓</span> Horror</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_genre" value="Contemporary Fiction">
+                <span class="chip-label"><span class="chip-check">✓</span> Contemporary Fiction</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Step 2: Reading Atmosphere -->
+          <fieldset class="wizard-fieldset">
+            <legend class="wizard-legend">
+              <span class="wizard-legend-num">II</span> Desired Reading Atmosphere
+            </legend>
+            <div class="chips-cluster">
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Dark & Suspenseful">
+                <span class="chip-label"><span class="chip-check">✓</span> Dark &amp; Suspenseful</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Lyrical & Atmospheric">
+                <span class="chip-label"><span class="chip-check">✓</span> Lyrical &amp; Atmospheric</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Witty & Romantic">
+                <span class="chip-label"><span class="chip-check">✓</span> Witty &amp; Romantic</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Melancholic & Deep">
+                <span class="chip-label"><span class="chip-check">✓</span> Melancholic &amp; Deep</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Grand & Mythical">
+                <span class="chip-label"><span class="chip-check">✓</span> Grand &amp; Mythical</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Philosophical & Inspiring">
+                <span class="chip-label"><span class="chip-check">✓</span> Philosophical &amp; Inspiring</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Cozy & Reflective">
+                <span class="chip-label"><span class="chip-check">✓</span> Cozy &amp; Reflective</span>
+              </label>
+              <label class="discovery-chip">
+                <input type="checkbox" name="ai_atmosphere" value="Fast-Paced & Gripping">
+                <span class="chip-label"><span class="chip-check">✓</span> Fast-Paced &amp; Gripping</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Step 3: Preferred Author -->
+          <fieldset class="wizard-fieldset">
+            <legend class="wizard-legend">
+              <span class="wizard-legend-num">III</span> Preferred Author
+            </legend>
+            <input 
+              type="text" 
+              class="custom-musing-input" 
+              id="aiAuthorInput" 
+              name="ai_author" 
+              placeholder="e.g. Jane Austen, F. Scott Fitzgerald, Agatha Christie..." 
+              aria-label="Preferred Author"
+            />
+          </fieldset>
+
+          <!-- Step 4: Preferred Tags -->
+          <fieldset class="wizard-fieldset">
+            <legend class="wizard-legend">
+              <span class="wizard-legend-num">IV</span> Preferred Tags (comma separated)
+            </legend>
+            <input 
+              type="text" 
+              class="custom-musing-input" 
+              id="aiTagsInput" 
+              name="ai_tags" 
+              placeholder="e.g. classics, historical, gothic, adventure, mystery, magic..." 
+              aria-label="Preferred Tags"
+            />
+          </fieldset>
+
+          <!-- Step 5: User Ratings Preference -->
+          <fieldset class="wizard-fieldset">
+            <legend class="wizard-legend">
+              <span class="wizard-legend-num">V</span> User Ratings Preference
+            </legend>
+            <select class="custom-musing-input" id="aiUserRating" name="ai_userRating" aria-label="User Ratings Preference">
+              <option value="" disabled selected hidden>Select Your Preferred Rating</option>
+              <option value="any">Any Rating</option>
+              <option value="3.5">3.5+ Stars</option>
+              <option value="4.0">4.0+ Stars</option>
+              <option value="4.3">4.3+ Stars</option>
+              <option value="4.5">4.5+ Masterwork</option>
+            </select>
+          </fieldset>
+
+          <!-- Action Bar -->
+          <div class="ai-action-bar">
+            <button class="btn btn-burgundy" id="btnDiscoverAI">
+              <span class="diamond-bullet">◆</span> Discover Your Next Read <span class="diamond-bullet">◆</span>
+            </button>
+          </div>
+
+          <!-- Consultation State Animation -->
+          <div class="ai-consulting-state" id="aiConsultingState">
+            <div class="quill-animation"></div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-burgundy);">
+              Consulting the Literary Oracle...
+            </h3>
+            <p style="font-style: italic; color: var(--color-vintage-brown); margin-top: 6px;">
+              Cross-referencing themes, authorial nuances, and emotional resonance across the archives.
+            </p>
+          </div>
+
+          <!-- Dynamic Recommendations Output Panel -->
+          <div class="ai-results-panel" id="aiResultsPanel">
+            <div class="ai-results-header">
+              <span class="section-tag">Literary Revelations</span>
+              <h3 class="section-title">Your Custom Literary Matches</h3>
+              <p class="section-subtitle">
+                Ranked by emotional resonance, thematic alignment, and stylistic synergy.
+              </p>
+              <div class="ornamental-divider">
+                <span class="ornamental-symbol">❦</span>
+              </div>
+            </div>
+            
+            <div class="ai-results-grid" id="aiResultsGrid">
+              <!-- AI recommendations populated dynamically -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. "BEYOND THE WRITTEN PAGE" — THREE LITERARY CURIOSITIES
+         ==================================================================== -->
+    <section class="beyond-page-section" id="beyondPage" aria-label="Beyond the Written Page">
+      <div class="beyond-page-container">
+        
+        <div class="beyond-page-header">
+          <span class="section-tag">Literary Curiosities</span>
+          <h2 class="section-title beyond-title-anchor">
+            <span>Beyond the Written Page</span>
+            <img src="images/sticker-pocket-watch.png" alt="Vintage Pocket Watch with Burgundy Roses" class="heading-sticker-watch" />
+          </h2>
+          <p class="section-subtitle">
+            “Three little doors. Three different wonders. Which one will you open?”
+          </p>
+          <div class="ornamental-divider">
+            <span class="ornamental-symbol">❦</span>
+          </div>
+        </div>
+
+        <div class="beyond-doors-grid">
+          
+          <!-- DOOR 1: Blind Date With a Book -->
+          <article class="beyond-door-card" id="doorBlindDate" role="button" tabindex="0" aria-label="Open Blind Date With a Book — Unwrap a surprise">
+            <div class="door-card-badge">DOOR I</div>
+            <div class="door-card-icon-wrap">
+              <svg class="door-card-svg" viewBox="0 0 80 80" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="18" y="14" width="44" height="52" rx="3" fill="#D9C7A5" stroke="#8F7246" stroke-width="2"/>
+                <rect x="22" y="14" width="40" height="52" fill="#EADBC0" stroke="#8F7246" stroke-width="1.5"/>
+                <path d="M18 14C15 14 14 16 14 19V63C14 66 15 66 18 66" stroke="#5A3A1E" stroke-width="2.5" fill="#C2AB83"/>
+                <line x1="42" y1="14" x2="42" y2="66" stroke="#6B492B" stroke-width="2" stroke-dasharray="3 1.5"/>
+                <line x1="22" y1="40" x2="62" y2="40" stroke="#6B492B" stroke-width="2" stroke-dasharray="3 1.5"/>
+                <circle cx="42" cy="40" r="10" fill="#7A1526" stroke="#9E2638" stroke-width="1.5"/>
+                <circle cx="42" cy="40" r="8" fill="#5E0F1C"/>
+                <path d="M42 34C43 37 45 38 45 40C45 42 43.5 43 42 44C40.5 43 39 42 39 40C39 38 41 37 42 34Z" fill="#EAD5AB"/>
+                <path d="M42 41C40 40 37 40 36 41C35 42 36 43 38 43C40 43 41 42 42 41Z" fill="#EAD5AB"/>
+                <path d="M42 41C44 40 47 40 48 41C49 42 48 43 46 43C44 43 43 42 42 41Z" fill="#EAD5AB"/>
+              </svg>
+            </div>
+            <div class="door-card-body">
+              <span class="door-card-tag">Unwrap a surprise</span>
+              <h3 class="door-card-title">Blind Date With a Book</h3>
+              <p class="door-card-desc">
+                No covers. No names. Let three whispered clues guide you to a serendipitous encounter with destiny.
+              </p>
+            </div>
+            <div class="door-card-action">
+              <span class="door-action-text">OPEN THE DOOR <span class="door-arrow">→</span></span>
+            </div>
+          </article>
+
+          <!-- DOOR 2: The Literary Mirror -->
+          <article class="beyond-door-card" id="doorLiteraryMirror" role="button" tabindex="0" aria-label="Open The Literary Mirror — Meet your reader soul">
+            <div class="door-card-badge">DOOR II</div>
+            <div class="door-card-icon-wrap">
+              <svg class="door-card-svg" viewBox="0 0 80 80" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M40 56V72" stroke="#8F7246" stroke-width="3" stroke-linecap="round"/>
+                <path d="M37 70C37 72.5 43 72.5 43 70" stroke="#B89758" stroke-width="2"/>
+                <circle cx="40" cy="73" r="2.5" fill="#7A1526" stroke="#B89758" stroke-width="1"/>
+                <path d="M35 59C38 58 42 58 45 59" stroke="#B89758" stroke-width="2"/>
+                <ellipse cx="40" cy="32" rx="22" ry="24" fill="#3D2619" stroke="#B89758" stroke-width="2.5"/>
+                <ellipse cx="40" cy="32" rx="17" ry="19" fill="#1C1412" stroke="#8F7246" stroke-width="1"/>
+                <path d="M40 6C38 9 35 10 33 8C35 11 38 12 40 10C42 12 45 11 47 8C45 10 42 9 40 6Z" fill="#B89758"/>
+                <path d="M44 24C41 24 38 27 38 31C38 35 41 38 44 38C42 38 39 36 39 31C39 26 42 24 44 24Z" fill="#EAD5AB"/>
+                <circle cx="35" cy="25" r="1.2" fill="#EAD5AB"/>
+                <circle cx="43" cy="20" r="1" fill="#EAD5AB"/>
+                <circle cx="44" cy="39" r="1" fill="#EAD5AB"/>
+                <circle cx="34" cy="35" r="0.8" fill="#EAD5AB"/>
+              </svg>
+            </div>
+            <div class="door-card-body">
+              <span class="door-card-tag">Meet your reader soul</span>
+              <h3 class="door-card-title">The Literary Mirror</h3>
+              <p class="door-card-desc">
+                The stories you love are reflections of the soul you carry. Answer five atmospheric inquiries to meet your archetype.
+              </p>
+            </div>
+            <div class="door-card-action">
+              <span class="door-action-text">OPEN THE DOOR <span class="door-arrow">→</span></span>
+            </div>
+          </article>
+
+          <!-- DOOR 3: The Bookish Apothecary -->
+          <article class="beyond-door-card" id="doorBookishApothecary" role="button" tabindex="0" aria-label="Open The Bookish Apothecary — Find your remedy">
+            <div class="door-card-badge">DOOR III</div>
+            <div class="door-card-icon-wrap">
+              <svg class="door-card-svg" viewBox="0 0 80 80" width="64" height="64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M36 12H44L43 18H37L36 12Z" fill="#C2AB83" stroke="#8F7246" stroke-width="1.5"/>
+                <rect x="34" y="18" width="12" height="3" rx="1" fill="#8F7246"/>
+                <rect x="36" y="21" width="8" height="6" fill="#3D2619" stroke="#8F7246" stroke-width="1.5"/>
+                <path d="M36 27C30 30 22 33 22 40V64C22 66 24 68 26 68H54C56 68 58 66 58 64V40C58 33 50 30 44 27Z" fill="#2A1A14" stroke="#B89758" stroke-width="2"/>
+                <path d="M24 46C24 46 32 44 40 44C48 44 56 46 56 46V64C56 65.5 54.5 66.5 53 66.5H27C25.5 66.5 24 65.5 24 64V46Z" fill="#6B1826" opacity="0.85"/>
+                <rect x="29" y="42" width="22" height="20" rx="1" fill="#F4E8D1" stroke="#8F7246" stroke-width="1"/>
+                <text x="40" y="55" font-family="'Cormorant Garamond', Georgia, serif" font-size="12" font-weight="bold" fill="#7A1526" text-anchor="middle">℞</text>
+                <line x1="33" y1="58" x2="47" y2="58" stroke="#8F7246" stroke-width="0.8"/>
+              </svg>
+            </div>
+            <div class="door-card-body">
+              <span class="door-card-tag">Find your remedy</span>
+              <h3 class="door-card-title">The Bookish Apothecary</h3>
+              <p class="door-card-desc">
+                Some wounds need time; others need a really good book. Confess your current affliction and receive a bespoke prescription.
+              </p>
+            </div>
+            <div class="door-card-action">
+              <span class="door-action-text">OPEN THE DOOR <span class="door-arrow">→</span></span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. CURATED BOOK COLLECTION ("Only the Best Make the Shelf")
+         ==================================================================== -->
+    <section class="recommendations-section" id="collection" aria-label="Curated Book Collection">
+      <div class="recommendations-container">
+        <div class="rec-header">
+          <h2 class="section-title shelf-title-with-sticker">
+            <span>Only the Best Make the Shelf</span>
+            <img src="images/sticker-tea-books.png" alt="Tea With Books" class="heading-sticker-tea" />
+          </h2>
+          <p class="section-subtitle">
+            Not every story earns a place on these shelves. Here lie the tales that have stolen hearts, stirred imaginations, and lingered long after the final page.
+          </p>
+          <div class="ornamental-divider">
+            <span class="ornamental-symbol">⚜</span>
+          </div>
+        </div>
+
+        <!-- Genre Filtering Pills -->
+        <div class="filter-tabs-wrapper" id="filterTabsContainer">
+          <button class="filter-tab active" data-genre="Classics">Classics</button>
+          <button class="filter-tab" data-genre="Romance">Romance</button>
+          <button class="filter-tab" data-genre="Fantasy">Fantasy</button>
+          <button class="filter-tab" data-genre="Mystery">Mystery</button>
+          <button class="filter-tab" data-genre="Gothic & Horror">Gothic &amp; Horror</button>
+          <button class="filter-tab" data-genre="Historical Fiction">Historical Fiction</button>
+          <button class="filter-tab" data-genre="Science Fiction">Science Fiction</button>
+          <button class="filter-tab" data-genre="Young Adult">Young Adult</button>
+          <button class="filter-tab" data-genre="Dark Academia">Dark Academia</button>
+          <button class="filter-tab" data-genre="Adventure Fiction">Adventure Fiction</button>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="book-cards-grid" id="recommendationsGrid">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Colophon Footer Elements -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        
+        <div class="footer-main-grid">
+          <!-- Col 1: Brand & Seal -->
+          <div class="footer-col-brand">
+            <div class="footer-brand-header">
+              <img 
+                src="images/gilded-page-emblem.png" 
+                alt="The Gilded Page Official Royal Literary Seal" 
+                class="footer-logo-img"
+              />
+              <span class="footer-brand-title">The Gilded Page</span>
+            </div>
+            <p class="footer-text">
+              A sanctuary for stories, dreamers, and curious minds. Where timeless tales meet wandering imaginations, and every reader finds a little piece of themselves between the pages.
+            </p>
+            <p style="font-family: var(--font-heading); font-size: 0.95rem; color: var(--color-gold-light);">
+              “Every book has a story. Let us find yours.”
+            </p>
+          </div>
+
+          <!-- Col 2: Navigation Links -->
+          <div>
+            <h4 class="footer-col-title">Navigation</h4>
+            <ul class="footer-links-list">
+              <li><a href="index.html" class="footer-link">❦ Home Broadside</a></li>
+              <li><a href="index.html#featured-carousel" class="footer-link">❦ Featured Marquee</a></li>
+              <li><a href="#discover" class="footer-link">❦ Discover Books Oracle</a></li>
+              <li><a href="#collection" class="footer-link">❦ Curated Shelf Collection</a></li>
+              <li><a href="index.html#about" class="footer-link">❦ Historical Prologue</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 3: Reading Guild & Inquiries -->
+          <div>
+            <h4 class="footer-col-title">The Archive</h4>
+            <ul class="footer-links-list">
+              <li><a href="#collection" class="footer-link">❦ Rare Editions &amp; Classics</a></li>
+              <li><a href="#discover" class="footer-link">❦ The Literary Almanac</a></li>
+              <li><a href="#collection" class="footer-link">❦ The Book Cover Gallery</a></li>
+              <li><a href="javascript:void(0)" onclick="window.TheGildedPage.filterByGenre('Romance')" class="footer-link">❦ Austen &amp; Brontë Folios</a></li>
+              <li><a href="javascript:void(0)" onclick="window.TheGildedPage.filterByGenre('Mystery')" class="footer-link">❦ Victorian Detective Archives</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 4: Literary Dispatch (Newsletter) -->
+          <div>
+            <h4 class="footer-col-title">The Literary Dispatch</h4>
+            <p class="footer-text" style="margin-bottom: 10px;">
+              Receive quiet monthly epistles detailing forgotten masterworks, authorial correspondence, and literary essays.
+            </p>
+            <div class="dispatch-box">
+              <label for="dispatchEmail" style="font-size: 0.85rem; color: var(--color-gold-light);">Your epistolary address:</label>
+              <div class="dispatch-input-group">
+                <input type="email" id="dispatchEmail" class="dispatch-input" placeholder="reader@sanctuary.org" />
+                <button class="btn btn-burgundy btn-sm" onclick="alert('Your address has been inscribed into The Literary Dispatch.')">
+                  Subscribe
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colophon Bottom Bar -->
+        <div class="footer-colophon-bar">
+          <div>
+            &copy; 2026 The Gilded Page. All rights reserved.
+          </div>
+          <div class="colophon-quote">
+            “There is no friend as loyal as a book.” — Ernest Hemingway
+          </div>
+          <div>
+            A Little World Between the Pages
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div> <!-- End .site-wrapper -->
+
+  <!-- ====================================================================
+       BOOK DETAIL FOLIO MODAL (Antique Open Volume Presentation)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-folio-window">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Book Details">✕</button>
+
+      <!-- Corner Filigree Ornaments -->
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="modal-grid">
+        <!-- Cover & Physical Book Details -->
+        <div class="modal-cover-wrapper">
+          <div style="position: relative;">
+            <div class="modal-spine-effect"></div>
+            <img src="" alt="" class="modal-cover-img" id="modalCover">
+          </div>
+
+          <div class="modal-meta-box">
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Extent:</span>
+              <span class="modal-meta-value" id="modalPages">---</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Setting / Era:</span>
+              <span class="modal-meta-value" id="modalEra">---</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Reception:</span>
+              <span class="modal-meta-value" id="modalRating">---</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content & Excerpts -->
+        <div class="modal-content-wrapper">
+          <span class="modal-genre-tag" id="modalGenre">---</span>
+          <h2 class="modal-book-title" id="modalTitle">---</h2>
+          <p class="modal-book-author" id="modalAuthor">---</p>
+
+          <blockquote class="modal-quote-block" id="modalQuote">
+            “---”
+          </blockquote>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-burgundy); margin-bottom: 8px;">
+            Literary Synopsis
+          </h4>
+          <p class="modal-synopsis" id="modalSynopsis">
+            ---
+          </p>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1rem; color: var(--color-vintage-brown); margin-bottom: 8px;">
+            Thematic Elements &amp; Motifs
+          </h4>
+          <div class="modal-tags-row" id="modalTags">
+            <!-- Dynamically injected -->
+          </div>
+
+          <div style="margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--color-border-ornament);">
+            <button class="btn btn-burgundy" id="modalSaveBtn">
+              <span class="diamond-bullet">◆</span> Inscribe to Reading Ledger
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       BEYOND THE WRITTEN PAGE — MODAL 1: BLIND DATE WITH A BOOK
+       ==================================================================== -->
+  <div class="modal-backdrop beyond-modal-backdrop" id="blindDateModal" role="dialog" aria-modal="true" aria-label="Blind Date With a Book">
+    <div class="modal-folio-window beyond-modal-window">
+      <button class="modal-close-btn" id="blindDateModalCloseBtn" aria-label="Close Blind Date">✕</button>
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="blind-date-card" id="blindDateCard">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       BEYOND THE WRITTEN PAGE — MODAL 2: THE LITERARY MIRROR
+       ==================================================================== -->
+  <div class="modal-backdrop beyond-modal-backdrop" id="literaryMirrorModal" role="dialog" aria-modal="true" aria-label="The Literary Mirror">
+    <div class="modal-folio-window beyond-modal-window">
+      <button class="modal-close-btn" id="literaryMirrorModalCloseBtn" aria-label="Close The Literary Mirror">✕</button>
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="mirror-modal-content" id="mirrorModalContent">
+        <!-- Controlled dynamically by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       BEYOND THE WRITTEN PAGE — MODAL 3: THE BOOKISH APOTHECARY
+       ==================================================================== -->
+  <div class="modal-backdrop beyond-modal-backdrop" id="bookishApothecaryModal" role="dialog" aria-modal="true" aria-label="The Bookish Apothecary">
+    <div class="modal-folio-window beyond-modal-window">
+      <button class="modal-close-btn" id="bookishApothecaryModalCloseBtn" aria-label="Close The Bookish Apothecary">✕</button>
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="apothecary-modal-content" id="apothecaryModalContent">
+        <!-- Controlled dynamically by main.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       EMPTY PREFERENCE VALIDATION HINT MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="validationHintModal" role="dialog" aria-modal="true" aria-labelledby="validationHintTitle">
+    <div class="modal-folio-window validation-modal-window">
+      <button class="modal-close-btn" id="validationModalCloseBtn" aria-label="Close Hint">✕</button>
+
+      <!-- Corner Filigree Ornaments -->
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="validation-modal-content">
+        <div class="ornamental-symbol" style="font-size: 1.8rem; color: var(--color-muted-gold); margin-bottom: 12px; display: inline-block;">⚜</div>
+        <h3 class="validation-modal-title" id="validationHintTitle">A Little Hint, Dear Reader...</h3>
+        <p class="validation-modal-msg">
+          Every great story begins with a clue. Choose at least one reading preference to discover your next read.
+        </p>
+        <div class="validation-modal-action">
+          <button class="btn btn-burgundy" id="btnValidationGotIt">
+            <span class="diamond-bullet">◆</span> GOT IT, LET ME CHOOSE <span class="diamond-bullet">◆</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SAVED READING LEDGER DRAWER
+       ==================================================================== -->
+  <aside class="ledger-drawer" id="ledgerDrawer" aria-label="Your Saved Reading Ledger">
+    <div class="ledger-drawer-header">
+      <div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--color-burgundy);">
+          My Reading Ledger <span id="ledgerDrawerCount">(0)</span>
+        </h3>
+        <p style="font-size: 0.85rem; font-style: italic; color: var(--color-vintage-brown);">
+          Volumes preserved for your upcoming discoveries
+        </p>
+      </div>
+      <button class="modal-close-btn" id="closeLedgerBtn" aria-label="Close Ledger">✕</button>
+    </div>
+
+    <div class="ledger-drawer-list" id="ledgerDrawerList">
+      <!-- Populated dynamically from localStorage -->
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="js/books-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/knn-recommender.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

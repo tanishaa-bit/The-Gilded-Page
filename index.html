@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Gilded Page — An AI-Powered Literary Discovery Experience</title>
+  <meta name="description" content="An antique, vintage-inspired AI-powered book recommendation platform. Discover timeless stories that match your soul, reading habits, and cherished genres.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <!-- Google Fonts: Cinzel Decorative, Cormorant Garamond, EB Garamond, UnifrakturMaguntia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Outer Heritage Broadside Canvas Container -->
+  <div class="site-wrapper">
+
+    <!-- ====================================================================
+         1. TOP-LEFT ENLARGED BRAND MASTHEAD (CLEAN NAVIGATION)
+         ==================================================================== -->
+    <header class="site-header landing-site-header" id="top">
+      <div class="header-inner landing-header-inner">
+        <!-- Repositioned & Enlarged Official Brand Logo & Identity -->
+        <a href="index.html" class="brand-container landing-brand" aria-label="The Gilded Page Home">
+          <img 
+            src="images/brand-logo-quill.png" 
+            alt="The Gilded Page Vintage Literary Seal" 
+            class="brand-emblem landing-brand-emblem"
+          />
+          <div class="brand-text-block">
+            <span class="brand-title landing-brand-title">The Gilded Page</span>
+            <span class="brand-tagline landing-brand-tagline">Literary Discovery</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Made With Love Header Stamp (Positioned independently at extreme top-right) -->
+      <div class="header-stamp-wrapper">
+        <img 
+          src="images/sticker-made-with-love.png" 
+          alt="Made With Love Seal" 
+          class="header-sticker-love"
+        />
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         2. HERO SECTION AND INTRODUCTORY CONTENT
+         ==================================================================== -->
+    <section class="hero-section" aria-label="Introduction and Discovery Hero">
+      <div class="hero-grid">
+        <!-- Left: Brand Hero Copy -->
+        <div class="hero-content">
+          <div class="hero-super-badge">
+            <span>⚜</span> Where Stories Find Their Readers
+          </div>
+          
+          <h1 class="hero-brand-gothic">The Gilded Page</h1>
+          
+          <h2 class="hero-main-title">
+            “Every book has a story. Let us find yours.”
+          </h2>
+          
+          <p class="hero-description">
+            Somewhere between ink and imagination, a thousand worlds lie waiting. Wander beyond the ordinary, where forgotten tales awaken, and every turning page leads you closer to a story that feels like your own.
+          </p>
+
+          <!-- Redesigned Emily Dickinson Floral Quote Card -->
+          <div class="hero-quote-floral-wrapper">
+            <div class="hero-quote-floral-card">
+              <img 
+                src="images/quote-card-floral.png" 
+                alt="" 
+                class="hero-quote-floral-bg" 
+                aria-hidden="true" 
+              />
+              <div class="hero-quote-floral-inner">
+                <p class="hero-quote-text">
+                  “There is no frigate like a book<br>
+                  To take us lands away.”
+                </p>
+                <p class="hero-quote-author">— Emily Dickinson</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Framed Vintage Literary Visual -->
+        <div class="hero-visual-frame">
+          <!-- Vintage Wax Seals (Upper-Left Gold Rose & Lower-Right Copper Butterfly) -->
+          <img 
+            src="images/wax-stamp-rose.png" 
+            alt="Vintage gold rose wax seal" 
+            class="wax-stamp wax-stamp-rose"
+          />
+          <img 
+            src="images/wax-stamp-butterfly.png" 
+            alt="Vintage copper butterfly wax seal" 
+            class="wax-stamp wax-stamp-butterfly-corner"
+          />
+
+          <div class="hero-image-wrapper">
+            <img 
+              src="images/hero-vintage-study.jpg" 
+              alt="Vintage books, glowing candles, an open handwritten journal, magnifying glass, and a warm cup of coffee on an antique desk"
+              class="hero-image"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. LITERARY COLLECTION SECTION & 4. ANIMATED BOOK SHOWCASE
+         ==================================================================== -->
+    <section class="carousel-section" id="featured-carousel" aria-label="The Literary Collection Featured Books">
+      <div class="carousel-header">
+        <span class="section-tag">Archive Showcase</span>
+        <h2 class="section-title collection-title-anchor">
+          <span>The Literary Collection</span>
+          <img src="images/sticker-floral-books.png" alt="Antique Floral Books" class="heading-sticker-floral-books" />
+        </h2>
+        <p class="section-subtitle">Timeless stories. Endless discoveries.</p>
+        
+        <div class="ornamental-divider">
+          <span class="ornamental-symbol">❦</span>
+        </div>
+      </div>
+
+      <!-- Outer Marquee Window -->
+      <div class="carousel-outer" id="carouselOuter">
+        <!-- Continuously scrolling track (40-50s cycle, purely decorative continuous motion) -->
+        <div class="carousel-track" id="carouselTrack">
+          <!-- Book 1 -->
+          <article class="carousel-card" data-book-id="pride-and-prejudice">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/pride-and-prejudice.jpg" alt="Cover of Pride and Prejudice" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Pride and Prejudice</h4>
+              <p class="carousel-author">Jane Austen</p>
+            </div>
+          </article>
+          <!-- Book 2 -->
+          <article class="carousel-card" data-book-id="the-great-gatsby">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-great-gatsby.jpg" alt="Cover of The Great Gatsby" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Great Gatsby</h4>
+              <p class="carousel-author">F. Scott Fitzgerald</p>
+            </div>
+          </article>
+          <!-- Book 3 -->
+          <article class="carousel-card" data-book-id="jane-eyre">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/jane-eyre.jpg" alt="Cover of Jane Eyre" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Jane Eyre</h4>
+              <p class="carousel-author">Charlotte Brontë</p>
+            </div>
+          </article>
+          <!-- Book 4 -->
+          <article class="carousel-card" data-book-id="the-picture-of-dorian-gray">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-picture-of-dorian-gray.jpg" alt="Cover of The Picture of Dorian Gray" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Picture of Dorian Gray</h4>
+              <p class="carousel-author">Oscar Wilde</p>
+            </div>
+          </article>
+          <!-- Book 5 -->
+          <article class="carousel-card" data-book-id="and-then-there-were-none">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/and-then-there-were-none.jpg" alt="Cover of And Then There Were None" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">And Then There Were None</h4>
+              <p class="carousel-author">Agatha Christie</p>
+            </div>
+          </article>
+          <!-- Book 6 -->
+          <article class="carousel-card" data-book-id="the-hobbit">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-hobbit.jpg" alt="Cover of The Hobbit" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Hobbit</h4>
+              <p class="carousel-author">J.R.R. Tolkien</p>
+            </div>
+          </article>
+          <!-- Book 7 -->
+          <article class="carousel-card" data-book-id="frankenstein">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/frankenstein.jpg" alt="Cover of Frankenstein" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Frankenstein</h4>
+              <p class="carousel-author">Mary Shelley</p>
+            </div>
+          </article>
+          <!-- Book 8 -->
+          <article class="carousel-card" data-book-id="the-book-thief">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-book-thief.jpg" alt="Cover of The Book Thief" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Book Thief</h4>
+              <p class="carousel-author">Markus Zusak</p>
+            </div>
+          </article>
+          <!-- Book 9 -->
+          <article class="carousel-card" data-book-id="the-alchemist">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-alchemist.jpg" alt="Cover of The Alchemist" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Alchemist</h4>
+              <p class="carousel-author">Paulo Coelho</p>
+            </div>
+          </article>
+          <!-- Book 10 -->
+          <article class="carousel-card" data-book-id="wuthering-heights">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/wuthering-heights.jpg" alt="Cover of Wuthering Heights" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Wuthering Heights</h4>
+              <p class="carousel-author">Emily Brontë</p>
+            </div>
+          </article>
+
+          <!-- DUPLICATE SEQUENCE FOR SEAMLESS 50% INFINITE MARQUEE LOOP -->
+          <article class="carousel-card" data-book-id="pride-and-prejudice">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/pride-and-prejudice.jpg" alt="Cover of Pride and Prejudice" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Pride and Prejudice</h4>
+              <p class="carousel-author">Jane Austen</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="the-great-gatsby">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-great-gatsby.jpg" alt="Cover of The Great Gatsby" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Great Gatsby</h4>
+              <p class="carousel-author">F. Scott Fitzgerald</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="jane-eyre">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/jane-eyre.jpg" alt="Cover of Jane Eyre" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Jane Eyre</h4>
+              <p class="carousel-author">Charlotte Brontë</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="the-picture-of-dorian-gray">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-picture-of-dorian-gray.jpg" alt="Cover of The Picture of Dorian Gray" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Picture of Dorian Gray</h4>
+              <p class="carousel-author">Oscar Wilde</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="and-then-there-were-none">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/and-then-there-were-none.jpg" alt="Cover of And Then There Were None" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">And Then There Were None</h4>
+              <p class="carousel-author">Agatha Christie</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="the-hobbit">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-hobbit.jpg" alt="Cover of The Hobbit" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Hobbit</h4>
+              <p class="carousel-author">J.R.R. Tolkien</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="frankenstein">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/frankenstein.jpg" alt="Cover of Frankenstein" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Frankenstein</h4>
+              <p class="carousel-author">Mary Shelley</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="the-book-thief">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-book-thief.jpg" alt="Cover of The Book Thief" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Book Thief</h4>
+              <p class="carousel-author">Markus Zusak</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="the-alchemist">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/the-alchemist.jpg" alt="Cover of The Alchemist" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">The Alchemist</h4>
+              <p class="carousel-author">Paulo Coelho</p>
+            </div>
+          </article>
+          <article class="carousel-card" data-book-id="wuthering-heights">
+            <div class="carousel-cover-container">
+              <div class="book-spine-edge"></div>
+              <img src="images/covers/wuthering-heights.jpg" alt="Cover of Wuthering Heights" class="carousel-cover" loading="lazy" onerror="this.src='images/gilded-page-logo.png'">
+            </div>
+            <div class="carousel-meta">
+              <h4 class="carousel-title">Wuthering Heights</h4>
+              <p class="carousel-author">Emily Brontë</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PROMINENT BUTTON: EXPLORE YOUR FANTASIES
+         ==================================================================== -->
+    <section class="explore-fantasies-banner" aria-label="Explore Your Fantasies Gateway">
+      <p class="explore-fantasies-lead">
+        Step beyond the threshold of ordinary stories into an uncharted literary realm.
+      </p>
+      <a href="explore.html" class="btn-explore-fantasies" id="btnExploreFantasies" aria-label="Explore Your Fantasies">
+        <img src="images/golden-frame-btn.png" alt="" class="btn-frame-bg" aria-hidden="true" />
+        <span class="btn-frame-content">
+          <span class="btn-frame-text">Explore Your Fantasies</span>
+        </span>
+      </a>
+    </section>
+
+    <!-- ====================================================================
+         PROLOGUE & HERITAGE: A WORLD BETWEEN THE PAGES
+         ==================================================================== -->
+    <section class="intro-section" id="about" aria-label="About The Gilded Page">
+      <div class="intro-container">
+        <span class="section-tag">Prologue &amp; Heritage</span>
+        <h2 class="section-title prologue-title-anchor">
+          <span>A World Between the Pages</span>
+          <img src="images/sticker-camera.png" alt="Vintage Camera" class="heading-sticker-camera" />
+        </h2>
+
+        <div class="ornamental-divider">
+          <span class="ornamental-symbol">❦</span>
+        </div>
+
+        <p class="drop-cap-paragraph">
+          <span class="drop-cap">E</span>very reader has a story waiting to be discovered. 
+          The Gilded Page brings together the timeless beauty of literature and the intelligence of modern 
+          technology to help you find your next favourite read. Like wandering through the vaulted stone arches 
+          of an antique European library or brushing past the fragrant calfskin bindings of an old English bookshop, 
+          every recommendation is an invitation to converse with the greatest minds, romantics, philosophers, and 
+          storytellers in human history.
+        </p>
+
+        <div class="intro-pillars">
+          <div class="pillar-item">
+            <div class="pillar-icon">⚜</div>
+            <h3 class="pillar-title">Curated Canon</h3>
+            <p class="pillar-text">
+              Hand-verified editions, authentic publisher covers, and faithfully preserved literary metadata.
+            </p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">📖</div>
+            <h3 class="pillar-title">Intelligent Synergy</h3>
+            <p class="pillar-text">
+              Sophisticated thematic graph matching that understands tone, prose cadence, and reader sensibilities.
+            </p>
+          </div>
+
+          <div class="pillar-item">
+            <div class="pillar-icon">🕯</div>
+            <h3 class="pillar-title">Timeless Sanctuary</h3>
+            <p class="pillar-text">
+              A serene, contemplative digital sanctuary crafted strictly free from modern commercial noise.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Task 2: Elongated Vintage White Lily Corner Decoration -->
+      <img 
+        src="images/corner-white-lily.png" 
+        alt="Vintage White Lily Corner Decoration" 
+        class="corner-white-lily" 
+      />
+    </section>
+
+  </div> <!-- End .site-wrapper -->
+
+  <!-- ====================================================================
+       BOOK DETAIL FOLIO MODAL (Antique Open Volume Presentation)
+       ==================================================================== -->
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-folio-window">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close Book Details">✕</button>
+
+      <!-- Corner Filigree Ornaments -->
+      <div class="corner-filigree corner-tl"></div>
+      <div class="corner-filigree corner-tr"></div>
+      <div class="corner-filigree corner-bl"></div>
+      <div class="corner-filigree corner-br"></div>
+
+      <div class="modal-grid">
+        <!-- Cover & Physical Book Details -->
+        <div class="modal-cover-wrapper">
+          <div style="position: relative;">
+            <div class="modal-spine-effect"></div>
+            <img src="" alt="" class="modal-cover-img" id="modalCover">
+          </div>
+
+          <div class="modal-meta-box">
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Extent:</span>
+              <span class="modal-meta-value" id="modalPages">---</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Setting / Era:</span>
+              <span class="modal-meta-value" id="modalEra">---</span>
+            </div>
+            <div class="modal-meta-item">
+              <span class="modal-meta-label">Reception:</span>
+              <span class="modal-meta-value" id="modalRating">---</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content & Excerpts -->
+        <div class="modal-content-wrapper">
+          <span class="modal-genre-tag" id="modalGenre">---</span>
+          <h2 class="modal-book-title" id="modalTitle">---</h2>
+          <p class="modal-book-author" id="modalAuthor">---</p>
+
+          <blockquote class="modal-quote-block" id="modalQuote">
+            “---”
+          </blockquote>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-burgundy); margin-bottom: 8px;">
+            Literary Synopsis
+          </h4>
+          <p class="modal-synopsis" id="modalSynopsis">
+            ---
+          </p>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1rem; color: var(--color-vintage-brown); margin-bottom: 8px;">
+            Thematic Elements &amp; Motifs
+          </h4>
+          <div class="modal-tags-row" id="modalTags">
+            <!-- Dynamically injected -->
+          </div>
+
+          <div style="margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--color-border-ornament);">
+            <button class="btn btn-burgundy" id="modalSaveBtn">
+              <span class="diamond-bullet">◆</span> Inscribe to Reading Ledger
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       SAVED READING LEDGER DRAWER
+       ==================================================================== -->
+  <aside class="ledger-drawer" id="ledgerDrawer" aria-label="Your Saved Reading Ledger">
+    <div class="ledger-drawer-header">
+      <div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.45rem; color: var(--color-burgundy);">
+          My Reading Ledger <span id="ledgerDrawerCount">(0)</span>
+        </h3>
+        <p style="font-size: 0.85rem; font-style: italic; color: var(--color-vintage-brown);">
+          Volumes preserved for your upcoming discoveries
+        </p>
+      </div>
+      <button class="modal-close-btn" id="closeLedgerBtn" aria-label="Close Ledger">✕</button>
+    </div>
+
+    <div class="ledger-drawer-list" id="ledgerDrawerList">
+      <!-- Populated dynamically from localStorage -->
+    </div>
+  </aside>
+
+  <!-- Scripts -->
+  <script src="js/books-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/knn-recommender.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
