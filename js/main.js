@@ -100,16 +100,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <article class="carousel-card" data-book-id="${book.id}">
           <div class="carousel-cover-container">
             <div class="book-spine-edge"></div>
-            <img 
-              src="${book.coverUrl}" 
-              alt="Cover of ${book.title}" 
-              class="carousel-cover" 
-              loading="lazy"
-              onerror="this.onerror=null; this.src='images/covers/antique-book-cover.svg';"
-            />
+            ${typeof CoverResolver !== 'undefined' ? CoverResolver.createCoverImgHtml(book, 'carousel-cover') : `<img src="${book.coverUrl || 'images/covers/antique-book-cover.svg'}" alt="Cover of ${book.title}" class="carousel-cover" loading="lazy" />`}
           </div>
           <div class="carousel-meta">
-            <h4 class="carousel-title">${book.title}</h4>
+            <h4 class="carousel-title">${book.cleanTitle || book.title}</h4>
             <p class="carousel-author">${book.author}</p>
           </div>
         </article>
@@ -182,17 +176,11 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="book-card-inner">
             <div class="book-card-cover-wrap" onclick="window.TheGildedPage.openModal('${book.id}')">
               <div class="book-spine-edge"></div>
-              <img 
-                src="${book.coverUrl}" 
-                alt="Book cover of ${book.title}" 
-                class="book-card-cover" 
-                loading="lazy" 
-                onerror="this.onerror=null; this.src='images/covers/antique-book-cover.svg';"
-              />
+              ${typeof CoverResolver !== 'undefined' ? CoverResolver.createCoverImgHtml(book, 'book-card-cover') : `<img src="${book.coverUrl || 'images/covers/antique-book-cover.svg'}" alt="Book cover of ${book.title}" class="book-card-cover" loading="lazy" />`}
             </div>
             <div class="book-card-info">
               <span class="book-card-genre-pill">${book.genre}</span>
-              <h3 class="book-card-title" onclick="window.TheGildedPage.openModal('${book.id}')">${book.title}</h3>
+              <h3 class="book-card-title" onclick="window.TheGildedPage.openModal('${book.id}')">${book.cleanTitle || book.title}</h3>
               <p class="book-card-author">${book.author} (${book.year})</p>
               <div class="book-card-rating">
                 <span class="rating-star">★</span>
@@ -416,7 +404,39 @@ document.addEventListener('DOMContentLoaded', () => {
     "thefarseertrilogy": "Royal bastards, court poisoners, and untamed telepathic bonds weave an unforgettable saga of sacrifice, forbidden magic, and heartbreak across a kingdom at war.",
     "thehungergames": "Sixteen-year-old Katniss Everdeen volunteers for a televised death match where surviving means balancing lethal combat with a televised romance that becomes dangerously real.",
     "harrypotterandthesorcerersstone": "A mistreated boy receives a midnight letter delivered by an owl, unlocking a world of breathtaking magic, legendary secrets, and an ancient dark enemy.",
-    "tokillamockingbird": "Through the innocent eyes of young Scout Finch, a courageous Southern lawyer stands alone against town prejudice in a trial that reveals the highest and lowest of human nature."
+    "tokillamockingbird": "Through the innocent eyes of young Scout Finch, a courageous Southern lawyer stands alone against town prejudice in a trial that reveals the highest and lowest of human nature.",
+    
+    // Romance & Witty / Romantic favorites
+    "ouranhighschoolhostclub": "Haruhi Fujioka stumbles into the elite Ouran Academy Host Club, accidentally breaking an eight-million-yen vase and finding herself disguised as a male host in an uproarious whirlwind of aristocratic antics and unexpected romance.",
+    "beachread": "A cynical literary snob and a hopeless romance writer suffering from writer's block strike a summer bargain to swap genres—sparking witty banter, research dates, and inconvenient feelings.",
+    "thelovehypothesis": "When an awkward situation forces a third-year Ph.D. candidate to kiss the first man in sight, she inadvertently ensnares the department's most tyrannical young professor into a hilariously complicated fake-dating pact.",
+    "thehatinggame": "Executive assistants Lucy Hutton and Joshua Templeman trade sharp insults and hostile glares every day in their shared office—until a tension-fueled elevator ride turns mutual loathing into an irresistible, complicated attraction.",
+    "redwhiteandroyalblue": "When a cake catastrophe between America's First Son Alex Claremont-Diaz and Britain's Prince Henry threatens diplomatic fallout, their staged public truce soon blossoms into a secret, life-altering romance.",
+    "booklovers": "Cutthroat literary agent Nora Stephens keeps running into her brooding editorial nemesis Charlie Lastra in a quaint North Carolina town, testing whether real-life love can defy traditional romance tropes.",
+    "peoplewemeetonvacation": "Two polar-opposite best friends who haven't spoken since a disastrous trip two years ago reunite for one final summer getaway to salvage their bond—and confront the unspoken attraction between them.",
+    "mebeforeyou": "Quirky Louisa Clark takes a job caring for Will Traynor, a cynical aristocrat wheelchair-bound after an accident, unaware that her eccentric warmth and banter will reshape both of their lives.",
+    "thefaultinourstars": "Sixteen-year-old Hazel Grace Lancaster meets charming Augustus Waters in a cancer support group, sparking a tender, bittersweet bond that celebrates the radiant beauty of fleeting love.",
+    "littlewomen": "Growing up in Civil War Massachusetts, the four spirited March sisters navigate artistic ambition, sisterhood, romance, and societal expectations with warmth and fierce devotion.",
+    "thenotebook": "A timeless love story chronicling the enduring passion of Noah Calhoun and Allie Nelson, separated by social class and war, but bound by words preserved in a worn notebook.",
+
+    // Mystery, Thriller & Suspense
+    "thesilentpatient": "Alicia Berenson shoots her husband five times in the face and never speaks another word; forensic psychotherapist Theo Faber becomes dangerously determined to uncover her silent motive.",
+    "gonegirl": "On the morning of their fifth anniversary, Amy Dunne vanishes without a trace; diary pages, police scrutiny, and media frenzy slowly turn every spotlight of suspicion onto her husband Nick.",
+    "thegirlwiththedragontattoo": "Disgraced financial journalist Mikael Blomkvist and fierce, tattooed hacker Lisbeth Salander join forces to probe the forty-year-old disappearance of an industrialist's grandniece.",
+    "agoodgirlsguidetomurder": "Five years after schoolgirl Andie Bell was allegedly murdered by her boyfriend, ambitious high-schooler Pippa Fitz-Amobi re-examines the case for her senior project, uncovering lethal town secrets.",
+    "thesecrethistory": "Under the influence of a charismatic classics professor, an elite group of eccentric college students experiment with ancient Dionysian rites—with deadly, irreversible consequences.",
+    "ifwewerevillains": "Seven young Shakespearean actors at an elite conservatory play heroes and villains onstage, until intense rivalries boil over into a real-life backstage murder.",
+    "murderontheorientexpress": "Stranded in snowbanks across the Balkans, legendary detective Hercule Poirot investigates a murdered passenger in a locked train carriage where everyone has an alibi—and a secret.",
+    "theinheritancegames": "A penniless teenager unexpectedly inherits a multibillion-dollar fortune from an eccentric billionaire she never met, but claiming it requires surviving a deadly maze of riddles and hostile relatives.",
+    "thecuriousincidentofthedoginthenighttime": "Christopher John Francis Boone, an autistic teenager with a mind for mathematics, investigates the suspicious death of a neighbor's dog, unearthing deep-seated family secrets.",
+    "thecountofmontecristo": "Wrongfully imprisoned in the grim fortress of Château d'If, Edmond Dantès escapes with a secret fortune to orchestrate a brilliant, methodical retribution against those who betrayed him.",
+
+    // Fantasy & Mythical
+    "thecruelprince": "Stolen to the treacherous High Court of Faerie as a child, mortal Jude Duarte must fight for power and survival against wicked royals—most dangerously the arrogant Prince Cardan.",
+    "sixofcrows": "Criminal prodigy Kaz Brekker gathers six dangerous outcasts for an impossible heist into the impenetrable Ice Court, where surviving depends on trusting each other.",
+    "fourthwing": "Twenty-year-old Violet Sorrengail is forced to enter the brutal Basgiath War College for dragon riders, where dragons don't tolerate weak humans and fellow cadets will kill to survive.",
+    "babel": "In Victorian Oxford's Royal Institute of Translation, students harness the lost art of silver-working magic, until an orphaned Chinese scholar discovers the empire's terrifying price.",
+    "ninthhouse": "A sole survivor of an unsolved homicide is recruited to monitor the dark, occult secret societies of Yale University, where illicit magic breaches the boundaries of the dead."
   };
 
   function generateBookTea(book) {
@@ -424,259 +444,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const normKey = (book.id || '').toLowerCase().replace(/^goodbooks-/, '');
     const normTitle = (book.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const normClean = (book.cleanTitle || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
     if (CURATED_TEAS[normKey]) return CURATED_TEAS[normKey];
     if (CURATED_TEAS[normTitle]) return CURATED_TEAS[normTitle];
+    if (normClean && CURATED_TEAS[normClean]) return CURATED_TEAS[normClean];
 
     // Check substring match in curated teas for books with series tags in titles
     for (const [key, tea] of Object.entries(CURATED_TEAS)) {
-      if (key.length >= 6 && (normTitle.includes(key) || normKey.includes(key))) {
+      if (key.length >= 6 && (normTitle.includes(key) || normClean.includes(key) || normKey.includes(key))) {
         return tea;
       }
     }
 
-    // Genre-appropriate dynamic synthesis using actual themes, tags, and story signals
-    const genre = (book.genre || 'Classics').toLowerCase();
-    const tags = (book.tags || []).map(t => String(t).toLowerCase());
-    const title = (book.title || '').replace(/\s*\([^)]*\)/g, '').trim();
-    const hasTag = (...keywords) => keywords.some(kw => tags.some(t => t.includes(kw)));
-
-    let seed = 0;
-    for (let i = 0; i < title.length; i++) seed += title.charCodeAt(i);
-
-    // 1. ROMANCE (Love, chemistry and heartbreak)
-    if (genre.includes('romance') || hasTag('romance', 'love', 'dating', 'chick-lit', 'courtship')) {
-      if (hasTag('enemies', 'rival', 'hate', 'bad-boy', 'clash')) {
-        const v = [
-          "Fierce rivalry and sharp banter mask an undeniable attraction, but letting their guards down risks shattering both of their hearts.",
-          "Two sworn adversaries are locked in an intense battle of wills, where one unguarded confession threatens to turn hostility into intoxicating obsession.",
-          "Sparkling with tension and venomous wit, mutual antipathy gradually unravels into a passion too dangerous to resist."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('historical', 'regency', 'victorian', 'period', 'ballroom')) {
-        const v = [
-          "Beneath high-society decorum and scandalous whispers, an unexpected courtship sparks a whirlwind of forbidden longing and emotional vulnerability.",
-          "Amidst glittering ballrooms and watchful chaperones, two lovers risk social ruin to pursue an affection that defies every convention.",
-          "Stolen glances and guarded secrets ignite a quiet rebellion against the rigid expectations of aristocratic society."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('second-chance', 'marriage', 'heartbreak', 'broken', 'divorce')) {
-        const v = [
-          "Unresolved longing and painful secrets collide as two passionate souls confront their past—and gamble on whether love can survive a second chance.",
-          "Old wounds and lingering memories resurface, testing whether time has truly healed the heartbreak that drove them apart.",
-          "Reunited by unexpected circumstance, two estranged lovers must decide if the embers of their bond are worth the agony of vulnerability."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('friend', 'friends-to-lovers', 'roommate', 'neighbor')) {
-        const v = [
-          "What begins as a comfortable friendship crosses into uncharted territory when buried desires ignite, threatening to destroy everything if the chemistry boils over.",
-          "Lines blur and hearts are jeopardized as close companions realize that the greatest risk in life is confessing what was hidden in plain sight.",
-          "An undeniable shift in gravity transforms comfort into electric tension, forcing a choice between the safety of friendship and the leap of love."
-        ];
-        return v[seed % v.length];
-      }
-      const romanceVariants = [
-        "Electric chemistry and deep vulnerability collide as two guarded souls find themselves swept into a passionate bond that defies every warning.",
-        "An intense, intoxicating courtship where unvoiced desire clashes with painful secrets, leading toward an agonizing choice between pride and devotion.",
-        "Sparks fly through witty tension and stolen moments, but the fear of devastating heartbreak threatens to extinguish their passionate connection."
-      ];
-      return romanceVariants[seed % romanceVariants.length];
+    // Handcrafted books with rich specific synopsis
+    if (book.fullSynopsis && !book.fullSynopsis.includes('represents a significant achievement in') && !book.fullSynopsis.includes('Inscribed in the Goodbooks-10k repository')) {
+      return book.fullSynopsis;
+    }
+    if (book.shortDesc && !book.shortDesc.includes('A distinguished') && !book.shortDesc.includes('literary work by')) {
+      return book.shortDesc;
     }
 
-    // 2. MYSTERY (Secrets, suspects and unexpected twists)
-    if (genre.includes('mystery') || hasTag('mystery', 'detective', 'investigation', 'whodunit', 'sherlock', 'sleuth')) {
-      if (hasTag('serial-killer', 'homicide', 'murder', 'corpse', 'dead')) {
-        const v = [
-          "A gruesome crime and a calculated trail of cryptic clues drag an astute investigator into a lethal maze where every suspect harbors a dark secret.",
-          "A string of shocking murders exposes buried rivalries in a tight-knit circle, leaving no one beyond suspicion and no truth untouched.",
-          "Hunting a methodical predator through deceptive shadows pushes the detective to the ragged edge of sanity and moral compromise.",
-          "Forensic riddles and chilling evidence mount as a relentless investigator races to uncover the twisted motive behind a string of killings."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('gothic', 'manor', 'isolated', 'island', 'locked-room', 'mansion')) {
-        const v = [
-          "Behind locked doors and fog-bound corridors, buried family scandals resurface as a cunning killer stalks an increasingly paranoid circle of suspects.",
-          "Cut off from the outside world, a gathering of strangers turns deadly as secrets leak and suspicions boil into feverish paranoia.",
-          "An imposing estate cloaked in whispered tragedies yields fresh horrors when an enigmatic death reveals that the past is far from dead."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('police', 'fbi', 'procedural', 'inspector', 'cop')) {
-        const v = [
-          "A relentless cat-and-mouse inquiry unfolds across the city's shadows, where unraveling the perpetrator's mind forces the detective to the brink of obsession.",
-          "Confronting institutional corruption and elusive suspects, a determined officer stakes his career and life on cracking an impossible case.",
-          "Sifting through conflicting testimonies and buried evidence, seasoned investigators unearth a conspiracy that reaches the highest corridors of power."
-        ];
-        return v[seed % v.length];
-      }
-      const mysteryVariants = [
-        "A labyrinth of deceit where airtight alibis begin to crack, revealing a hidden motive that will keep you second-guessing until the final reveal.",
-        "When a shocking secret breaches the surface, everyone in the victim's circle becomes a suspect in a dangerous game where truth carries a lethal cost.",
-        "Cleverly planted red herrings and buried deceits conceal a startling revelation that flips the entire investigation on its head."
-      ];
-      return mysteryVariants[seed % mysteryVariants.length];
-    }
+    // Accurate, neutral and factual description without inventing plot details
+    const yearStr = book.year ? ` (${book.year})` : '';
+    const genreStr = book.genre || 'literary';
+    const authorStr = book.author || 'an acclaimed author';
+    const ratingStr = book.rating ? `${Number(book.rating).toFixed(2)}★` : 'high acclaim';
+    const countStr = book.ratingsCountStr ? `${book.ratingsCountStr} readers` : (book.ratingsCount ? `${book.ratingsCount.toLocaleString()} readers` : 'readers');
+    const atmosphereCadence = (book.moods && book.moods.length)
+      ? ` celebrated for its ${book.moods.slice(0, 2).join(' and ').toLowerCase()} cadence`
+      : '';
 
-    // 3. THRILLER (Suspense, danger and tension)
-    if (genre.includes('thriller') || hasTag('thriller', 'suspense', 'action', 'espionage', 'conspiracy')) {
-      if (hasTag('psychological', 'mind', 'memory', 'lies', 'paranoia')) {
-        const v = [
-          "A chilling psychological maze where reality warps, paranoia reigns, and the most dangerous adversary may be the voice inside your own head.",
-          "Unreliable memories and fractured truths collide in an unsettling web of deception where trust is a fatal illusion.",
-          "Every conviction unravels as twisted mind games push an innocent protagonist toward the precipice of breakdown and deadly peril."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('conspiracy', 'spy', 'cia', 'espionage', 'assassin', 'government')) {
-        const v = [
-          "High-velocity danger and lethal state secrets trigger an explosive chase where trust is suicide and one misstep spells global catastrophe.",
-          "Targeted by shadowy operatives with unlimited reach, a lone operative must navigate a minefield of betrayal to expose a treasonous conspiracy.",
-          "Lethal deception across international borders tests nerve and survival in a high-stakes duel against invisible masters of power."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('kidnap', 'hostage', 'survival', 'countdown', 'clock')) {
-        const v = [
-          "A white-knuckle race against a merciless ticking clock, where surviving relentless peril demands making unthinkable sacrifices under intense pressure.",
-          "Desperate stakes escalate by the second as a trapped survivor uses raw cunning to turn the tables on ruthless captors.",
-          "Pulse-pounding suspense peaks in a terrifying countdown where courage is the only weapon against overwhelming savagery."
-        ];
-        return v[seed % v.length];
-      }
-      const thrillerVariants = [
-        "Heart-pounding tension mounts with every turn of the screw as desperate choices lead directly into the crosshairs of an unrelenting threat.",
-        "A breathless gauntlet of high-stakes danger and sudden betrayals, keeping you pinned to the edge of your seat until the explosive resolution.",
-        "When the predator becomes the prey, survival hinges on outsmarting a ruthless enemy in a high-octane battle of nerve and stamina."
-      ];
-      return thrillerVariants[seed % thrillerVariants.length];
-    }
-
-    // 4. FANTASY (Magic, adventure and extraordinary worlds)
-    if (genre.includes('fantasy') || hasTag('fantasy', 'magic', 'dragons', 'fae', 'sorcery', 'wizard', 'mythology')) {
-      if (hasTag('court', 'throne', 'royalty', 'intrigue', 'empire', 'queen', 'king')) {
-        const v = [
-          "Lethal court conspiracies and ancient magical pacts clash as ruthless rulers and rebels duel for dominion over an enchanted kingdom.",
-          "Behind gilded crowns and venomous whispers, ambitious dynasties maneuver for absolute power in a realm poised on the knife-edge of civil war.",
-          "Treachery infects the royal dais as rival houses unleash forbidden sorcery and political bloodletting to claim the sovereign throne."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('quest', 'adventure', 'journey', 'sword', 'fellowship', 'dragon')) {
-        const v = [
-          "A perilous quest across untamed, mythical frontiers where brave companions confront towering beasts, ancient curses, and mythic destinies.",
-          "Ancient ruins and dragon-guarded mountain peaks beckon intrepid wanderers into an epic clash that will decide the fate of nations.",
-          "Bonds forged in fire and sorcery are tested against insurmountable odds as an improbable alliance marches into the jaws of legendary peril.",
-          "Forgotten relics and perilous wilderness trails test the endurance of heroes bound by honor, prophecy, and magical resolve."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('dark-fantasy', 'demon', 'shadow', 'necromancy', 'curse')) {
-        const v = [
-          "Grim powers awaken in the deep shadows, forcing reluctant champions to wield forbidden sorcery against a rising tide of nightmare.",
-          "Haunted by demonic corruption and ancient curses, weary survivors battle through a desolate world where morality is a luxury few can afford.",
-          "Occult rituals and creeping malevolence threaten to swallow the light, demanding blood sacrifices and unbreakable wills to hold the dark at bay."
-        ];
-        return v[seed % v.length];
-      }
-      const fantasyVariants = [
-        "An enchanting journey through wondrous realms brimming with arcane mysteries, breathtaking world-building, and high-stakes heroism.",
-        "Ancient prophecies and breathtaking magical forces collide as extraordinary heroes dare to challenge the very fabric of their destiny.",
-        "Immerse yourself in a spellbinding universe where forgotten lore, mythical beasts, and perilous enchantments shape the fate of civilizations."
-      ];
-      return fantasyVariants[seed % fantasyVariants.length];
-    }
-
-    // 5. SCIENCE FICTION (Futuristic worlds and technology)
-    if (genre.includes('science fiction') || genre.includes('sci-fi') || hasTag('science-fiction', 'sci-fi', 'space', 'alien', 'cyberpunk', 'dystopia')) {
-      if (hasTag('dystopia', 'rebellion', 'regime', 'totalitarian', 'apocalypse')) {
-        const v = [
-          "In a brutally controlled society where defiance is punishable by oblivion, a spark of rebellion threatens to bring down a tyrannical regime.",
-          "Surviving amidst the scorched ruins of a fallen world, brave outcasts dare to resist an omnipresent surveillance state designed to crush the soul.",
-          "A high-stakes fight for freedom ignites in the shadows of a dystopian citadel, where hope is the deadliest contagion of all."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('space', 'galaxy', 'planet', 'cosmic', 'star', 'fleet', 'universe')) {
-        const v = [
-          "Venturing across fathomless cosmic frontiers, courageous explorers confront alien phenomena, starship battles, and the profound mysteries of the void.",
-          "From the birth of stars to the fabric of spacetime, revolutionary cosmic discoveries unravel the deepest secrets of reality and our place in the universe.",
-          "A breathtaking expedition through parallel dimensions, black holes, and the outer edges of the cosmos that challenges everything we understand about existence.",
-          "Daring cosmological frontiers and hidden dimensions collide as visionary thinkers seek the ultimate theory governing the birth and fate of the universe.",
-          "A luminous journey across interstellar space and cosmic history, exploring the fragile wonders of our world against the grand tapestry of eternity."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('ai', 'cyberpunk', 'virtual', 'clone', 'technology', 'time-travel')) {
-        const v = [
-          "Cutting-edge artificial intellect and shifting timelines collide, pushing humanity to confront what truly separates mind from machine.",
-          "Neon-drenched alleyways and corporate espionage provide the backdrop for a cybernetic awakening that challenges the meaning of mortality.",
-          "Quantum paradoxes and digital consciousness weave a breathtaking tapestry of future intrigue where identity is merely code."
-        ];
-        return v[seed % v.length];
-      }
-      const sciFiVariants = [
-        "A visionary leap into futuristic landscapes and revolutionary technology that forces humanity to question its very essence and ultimate fate.",
-        "Mind-bending concepts and daring speculative frontiers challenge the limits of scientific possibility and the survival of the human spirit.",
-        "Uncharted worlds and complex future realities collide in an exhilarating journey through the outer reaches of technological innovation."
-      ];
-      return sciFiVariants[seed % sciFiVariants.length];
-    }
-
-    // 6. HORROR (Fear, darkness and unsettling mysteries)
-    if (genre.includes('horror') || hasTag('horror', 'ghost', 'haunted', 'gothic', 'terror', 'creepy')) {
-      if (hasTag('haunted', 'ghost', 'house', 'spirits', 'apparition')) {
-        const v = [
-          "A claustrophobic descent into supernatural terror as restless apparitions and malicious history refuse to let the living escape.",
-          "Cold spots and spectral whispers echo through rotting halls where an ancient tragedy feeds on fear and isolation.",
-          "Entombed within a malevolent dwelling, a desperate family realizes that the walls themselves are hungry for human souls."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('vampire', 'monster', 'zombie', 'beast', 'predator')) {
-        const v = [
-          "Macabre predators emerge from the midnight darkness, turning an innocent setting into a desperate, bloodcurdling battle for survival.",
-          "Ancient hunger stalks the fringes of civilized life, where monstrous appetites demand sacrifice and the night holds no quarter.",
-          "A terrifying curse reanimates flesh and unleashes primordial terrors that make prey of anyone caught beyond the threshold."
-        ];
-        return v[seed % v.length];
-      }
-      if (hasTag('psychological', 'insanity', 'dark', 'madness')) {
-        const v = [
-          "A descent into psychological darkness where sanity frays and macabre horrors blur the line between nightmare and reality.",
-          "Hallucinations and waking dread tighten their grip, driving a tormented mind toward an irreversible and horrific revelation.",
-          "Unsettling hallucinations and whispers from the abyss dismantle every semblance of reason in a slow, suffocating spiral of terror."
-        ];
-        return v[seed % v.length];
-      }
-      const horrorVariants = [
-        "A chilling atmosphere of psychological dread and unsettling revelations, where the darkness creeps in closer with every passing page.",
-        "Spine-tingling terror and sinister forces lurk just beneath the surface, building inexorably toward a confrontation that will linger in your mind.",
-        "An unnerving voyage through nightmare and fear, exploring the grotesque depths of ancient curses and the fragile limits of human sanity."
-      ];
-      return horrorVariants[seed % horrorVariants.length];
-    }
-
-    // 7. HISTORICAL FICTION (Societal scandal, war, sweeping drama)
-    if (genre.includes('historical') || hasTag('historical', 'war', 'wwii', 'century', 'victorian', 'tudor')) {
-      const v = [
-        "Sweeping historical upheaval and intimate human drama intertwine as unforgettable characters navigate societal scandal, war, and fateful turning points.",
-        "Against the grand canvas of a changing world, honor and private passion collide in a turbulent chronicle of sacrifice and survival.",
-        "Whispers in aristocratic parlors and turmoil on the frontlines weave a captivating tale of resilience amidst the crucible of history."
-      ];
-      return v[seed % v.length];
-    }
-
-    // 8. CLASSICS / CONTEMPORARY FICTION / OTHER
-    const literaryVariants = [
-      "A poignantly observed portrait of human aspiration and moral conflict, exploring the quiet turbulence and hidden yearnings of the human heart.",
-      "Intricate relationships and sharp social commentary collide in this luminous narrative that cuts directly to the core of truth and identity.",
-      "A masterfully woven chronicle of unexpected connections, personal sacrifice, and the enduring consequences of life-altering decisions."
-    ];
-    return literaryVariants[seed % literaryVariants.length];
+    return `A distinguished ${genreStr.toLowerCase()} volume by ${authorStr}${yearStr}, preserved in the literary canon with an average rating of ${ratingStr} across ${countStr}${atmosphereCadence}.`;
   }
 
   function renderAiResults(rankedItems) {
@@ -701,9 +500,11 @@ document.addEventListener('DOMContentLoaded', () => {
     aiResultsGrid.innerHTML = rankedItems.map((item, itemIdx) => {
       const book = item.book;
       const isSaved = savedLedger.some(i => i.id === book.id);
-      const coverSrc = (!book.coverUrl || book.coverUrl.includes('nophoto'))
-        ? 'images/covers/antique-book-cover.svg'
-        : book.coverUrl;
+      const displayTitle = book.cleanTitle || (typeof cleanBookTitle === 'function' ? cleanBookTitle(book.title) : book.title);
+      const safeIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
+      const coverHtml = typeof CoverResolver !== 'undefined'
+        ? CoverResolver.createCoverImgHtml(book, 'book-card-cover')
+        : `<img src="${book.coverUrl || 'images/covers/antique-book-cover.svg'}" alt="Book cover of ${displayTitle}" class="book-card-cover" loading="lazy" />`;
 
       const demoPlatform = getDemoRatingSource(book, itemIdx);
       const ratingScore = `${parseFloat(book.rating || 4.0).toFixed(1)}/5`;
@@ -713,21 +514,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <article class="book-card book-card-ai" data-book-id="${book.id}">
           <div class="book-card-header">
             <span class="book-card-genre-pill">${book.genre || 'Classics'}</span>
-            <span class="book-card-match-badge"><span class="badge-dot">✦</span> ${item.matchScore}% Resonance (K-NN)</span>
+            <span class="book-card-match-badge"><span class="badge-dot">✦</span> ${item.matchScore}% Resonance</span>
           </div>
           <div class="book-card-inner">
             <div class="book-card-cover-wrap" onclick="window.TheGildedPage.openModal('${book.id}')">
               <div class="book-spine-edge"></div>
-              <img 
-                src="${coverSrc}" 
-                alt="Book cover of ${book.title}" 
-                class="book-card-cover" 
-                loading="lazy" 
-                onerror="this.onerror=null; this.src='images/covers/antique-book-cover.svg';"
-              />
+              ${coverHtml}
             </div>
             <div class="book-card-info">
-              <h3 class="book-card-title" onclick="window.TheGildedPage.openModal('${book.id}')">${book.title}</h3>
+              <h3 class="book-card-title" onclick="window.TheGildedPage.openModal('${book.id}')">${displayTitle}</h3>
               <p class="book-card-author">${book.author} (${book.year || 'Archive'})</p>
               <div class="book-card-rating">
                 <span class="rating-star">★</span>
@@ -986,9 +781,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const book = currentBlindDateBook;
     const isSaved = savedLedger.some(i => i.id === book.id);
-    const coverSrc = (!book.coverUrl || book.coverUrl.includes('nophoto'))
-      ? 'images/covers/antique-book-cover.svg'
-      : book.coverUrl;
+    const coverHtml = typeof CoverResolver !== 'undefined'
+      ? CoverResolver.createCoverImgHtml(book, 'blind-date-revealed-img')
+      : `<img src="${book.coverUrl || 'images/covers/antique-book-cover.svg'}" alt="Cover of ${book.title}" class="blind-date-revealed-img" />`;
 
     const demoPlatform = getDemoRatingSource(book, 0);
     const ratingScore = `${parseFloat(book.rating || 4.2).toFixed(1)}/5`;
@@ -1007,7 +802,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="blind-date-parcel-col">
           <div class="blind-date-revealed-cover-wrap" onclick="window.TheGildedPage.openModal('${book.id}')" title="Inspect folio details" style="cursor: pointer;">
             <div class="book-spine-edge"></div>
-            <img src="${coverSrc}" alt="Cover of ${book.title}" class="blind-date-revealed-img" onerror="this.onerror=null; this.src='images/covers/antique-book-cover.svg';" />
+            ${coverHtml}
           </div>
         </div>
 
@@ -1530,9 +1325,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!book) return;
 
     const isSaved = savedLedger.some(i => i.id === book.id);
-    const coverSrc = (!book.coverUrl || book.coverUrl.includes('nophoto'))
-      ? 'images/covers/antique-book-cover.svg'
-      : book.coverUrl;
+    const coverHtml = typeof CoverResolver !== 'undefined'
+      ? CoverResolver.createCoverImgHtml(book, 'apothecary-book-img')
+      : `<img src="${book.coverUrl || 'images/covers/antique-book-cover.svg'}" alt="Cover of ${book.title}" class="apothecary-book-img" />`;
 
     const demoPlatform = getDemoRatingSource(book, 2);
     const ratingScore = `${parseFloat(book.rating || 4.3).toFixed(1)}/5`;
@@ -1557,7 +1352,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="apothecary-book-grid">
             <div class="apothecary-book-cover-wrap" onclick="window.TheGildedPage.openModal('${book.id}')" title="Inspect folio" style="cursor: pointer;">
-              <img src="${coverSrc}" alt="Cover of ${book.title}" class="apothecary-book-img" onerror="this.onerror=null; this.src='images/covers/antique-book-cover.svg';" />
+              ${coverHtml}
             </div>
 
             <div class="apothecary-book-details">
@@ -1646,22 +1441,22 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!book || !bookModal) return;
 
     const isSaved = savedLedger.some(item => item.id === book.id);
+    const displayTitle = book.cleanTitle || (typeof cleanBookTitle === 'function' ? cleanBookTitle(book.title) : book.title);
+    const safeIsbn = String(book.isbn || '').replace(/[^0-9X]/gi, '');
 
     const modalCover = document.getElementById('modalCover');
     if (modalCover) {
-      modalCover.onerror = function() {
-        this.onerror = null;
-        this.src = 'images/covers/antique-book-cover.svg';
-      };
-      const coverSrc = (!book.coverUrl || book.coverUrl.includes('nophoto'))
-        ? 'images/covers/antique-book-cover.svg'
-        : book.coverUrl;
-      modalCover.src = coverSrc;
-      modalCover.alt = `Cover of ${book.title}`;
+      if (typeof CoverResolver !== 'undefined') {
+        CoverResolver.attachCover(modalCover, book);
+        modalCover.alt = `Cover of ${displayTitle}`;
+      } else {
+        modalCover.src = book.coverUrl || 'images/covers/antique-book-cover.svg';
+        modalCover.alt = `Cover of ${displayTitle}`;
+      }
     }
 
     const modalTitle = document.getElementById('modalTitle');
-    if (modalTitle) modalTitle.textContent = book.title;
+    if (modalTitle) modalTitle.textContent = displayTitle;
 
     const modalAuthor = document.getElementById('modalAuthor');
     if (modalAuthor) modalAuthor.textContent = `${book.author} · ${book.year || 'Archive'}`;
@@ -1752,7 +1547,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         ledgerDrawerList.innerHTML = savedLedger.map(b => `
           <div class="ledger-item">
-            <img src="${b.coverUrl}" alt="${b.title}" class="ledger-thumb" onerror="this.src='images/gilded-page-logo.png'"/>
+            ${typeof CoverResolver !== 'undefined' ? CoverResolver.createCoverImgHtml(b, 'ledger-thumb') : `<img src="${b.coverUrl || 'images/gilded-page-logo.png'}" alt="${b.title}" class="ledger-thumb" onerror="this.src='images/gilded-page-logo.png'"/>`}
             <div style="flex: 1;">
               <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; line-height: 1.2;">${b.title}</h4>
               <p style="font-size: 0.85rem; font-style: italic; color: var(--color-vintage-brown);">${b.author}</p>
@@ -1780,8 +1575,14 @@ document.addEventListener('DOMContentLoaded', () => {
       savedLedger.push({
         id: book.id,
         title: book.title,
+        cleanTitle: book.cleanTitle || book.title,
         author: book.author,
-        coverUrl: book.coverUrl || 'images/gilded-page-logo.png',
+        coverUrl: book.coverUrl || 'images/covers/antique-book-cover.svg',
+        imageUrl: book.imageUrl || '',
+        smallImageUrl: book.smallImageUrl || '',
+        isbn: book.isbn || '',
+        isbn13: book.isbn13 || '',
+        goodreadsBookId: book.goodreadsBookId || '',
         genre: book.genre || 'Classics'
       });
     }

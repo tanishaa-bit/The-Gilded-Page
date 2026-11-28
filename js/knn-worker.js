@@ -35,5 +35,5 @@ self.onmessage = function(e) {
   // Sort descending by cosine similarity (nearest neighbors first)
   scores.sort((a, b) => b.sim - a.sim);
 
-  self.postMessage(scores.slice(0, k || 12));
+  self.postMessage(scores.slice(0, k || 120));
 };

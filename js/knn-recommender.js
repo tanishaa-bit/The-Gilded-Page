@@ -56,14 +56,14 @@ const ATMOSPHERES_LIST = [
 ];
 
 const ATMOSPHERE_KEYWORDS_MAP = {
-  "Dark & Suspenseful": ["dark", "suspense", "gothic", "horror", "thriller", "mystery", "spooky", "crime", "detective", "macabre", "noir"],
-  "Lyrical & Atmospheric": ["atmospheric", "lyrical", "poetic", "beautiful", "haunting", "literary", "classic-literature"],
-  "Witty & Romantic": ["romance", "romantic", "witty", "humor", "comedy", "funny", "love", "chick-lit", "satire"],
-  "Melancholic & Deep": ["melancholy", "deep", "sad", "emotional", "tragedy", "loss", "drama", "grief"],
-  "Grand & Mythical": ["mythology", "epic", "fantasy", "high-fantasy", "magic", "adventure", "world-building", "dragons"],
-  "Philosophical & Inspiring": ["philosophy", "inspirational", "thoughtful", "life", "wisdom", "meaning", "existential"],
-  "Cozy & Reflective": ["cozy", "reflective", "comfort", "heartwarming", "family", "friendship", "nostalgic"],
-  "Fast-Paced & Gripping": ["fast-paced", "action", "thriller", "page-turner", "gripping", "intense"]
+  "Dark & Suspenseful": ["dark", "suspense", "gothic", "horror", "thriller", "mystery", "spooky", "detective", "crime", "macabre", "eerie", "noir"],
+  "Lyrical & Atmospheric": ["atmospheric", "lyrical", "poetic", "beautiful", "haunting", "literary", "classic-literature", "evocative", "artistic"],
+  "Witty & Romantic": ["witty", "humor", "comedy", "funny", "chick-lit", "satire", "playful", "banter", "charming", "lighthearted", "rom-com", "romantic-comedy"],
+  "Melancholic & Deep": ["melancholy", "deep", "sad", "emotional", "tragedy", "loss", "drama", "grief", "poignant", "heartbreaking"],
+  "Grand & Mythical": ["mythology", "epic", "fantasy", "high-fantasy", "magic", "adventure", "world-building", "dragons", "heroic", "legend"],
+  "Philosophical & Inspiring": ["philosophy", "inspirational", "thoughtful", "life", "wisdom", "meaning", "existential", "intellectual", "reflection"],
+  "Cozy & Reflective": ["cozy", "reflective", "comfort", "heartwarming", "family", "friendship", "nostalgic", "gentle", "wholesome"],
+  "Fast-Paced & Gripping": ["fast-paced", "action", "thriller", "page-turner", "gripping", "intense", "survival", "adrenalin", "adventure"]
 };
 
 const TOP_TAG_COUNT = 300;
@@ -381,6 +381,7 @@ class KNNRecommender {
 
     const { vec: userVec, hasExplicitPreferences } = this._buildUserPreferenceVector(preferences);
 
+    const candidateCount = Math.max(120, k * 10);
     let rankedIndices = [];
 
     if (!hasExplicitPreferences) {
@@ -388,13 +389,75 @@ class KNNRecommender {
       const sortedByRating = this._books
         .map((b, idx) => ({ index: idx, sim: (b.rating || 4.0) / 5.0 }))
         .sort((a, b) => (this._books[b.index].rating || 0) - (this._books[a.index].rating || 0));
-      rankedIndices = sortedByRating.slice(0, k * 3);
+      rankedIndices = sortedByRating.slice(0, candidateCount);
     } else {
-      rankedIndices = await this._findNearestNeighbors(userVec, k * 3);
+      rankedIndices = await this._findNearestNeighbors(userVec, candidateCount);
     }
 
     const seenTitles = new Set();
+    const seenSeries = new Set();
     const results = [];
+    const deferredSeriesBooks = [];
+
+    const getCleanTitle = (title) => {
+      if (typeof cleanBookTitle === 'function') return cleanBookTitle(title);
+      if (typeof window !== 'undefined' && typeof window.cleanBookTitle === 'function') {
+        return window.cleanBookTitle(title);
+      }
+      return (title || '').replace(/\s*\([^)]*(?:#\d+|Book\s+\d+|Vol\.?\s+\d+|Volume\s+\d+|Part\s+\d+)[^)]*\)\s*$/i, '').trim();
+    };
+
+    const getSeriesKey = (title, author) => {
+      if (typeof extractSeriesKey === 'function') return extractSeriesKey(title, author);
+      if (typeof window !== 'undefined' && typeof window.extractSeriesKey === 'function') {
+        return window.extractSeriesKey(title, author);
+      }
+      if (!title) return null;
+      const primaryAuth = author ? author.split(',')[0].toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+      const authPrefix = primaryAuth ? primaryAuth + '_' : '';
+
+      // 1. Parenthetical series notation, e.g. "(Ouran High School Host Club, #15)"
+      const parenMatch = title.match(/\(([^,)]+?)(?:,\s*|\s+)(?:#\d+|Book\s+\d+|Vol\.?\s+\d+|Volume\s+\d+|Part\s+\d+)[^)]*\)/i);
+      if (parenMatch && parenMatch[1]) {
+        const clean = parenMatch[1].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (clean.length >= 3) return authPrefix + clean;
+      }
+
+      // 2. Volume/Book notation
+      const volMatch = title.match(/^(.*?)(?:,\s*|\s+)(?:Vol\.?|Volume|Book)\s*\d+/i);
+      if (volMatch && volMatch[1]) {
+        const clean = volMatch[1].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (clean.length >= 3) return authPrefix + clean;
+      }
+
+      // 3. Prominent series titles without parentheses
+      const lowerTitle = title.toLowerCase();
+      if (lowerTitle.includes('harry potter') && (primaryAuth.includes('rowling') || lowerTitle.includes('philosopher') || lowerTitle.includes('sorcerer') || lowerTitle.includes('azkaban') || lowerTitle.includes('chamber') || lowerTitle.includes('goblet') || lowerTitle.includes('phoenix') || lowerTitle.includes('hallows') || lowerTitle.includes('halfblood'))) {
+        return 'jkrowling_harrypotter';
+      }
+      if ((lowerTitle.includes('the lord of the rings') || lowerTitle.includes('fellowship of the ring') || lowerTitle.includes('two towers') || lowerTitle.includes('return of the king')) && primaryAuth.includes('tolkien')) {
+        return 'jrrtolkien_thelordoftherings';
+      }
+      if (lowerTitle.includes('song of ice and fire') || (primaryAuth.includes('martin') && (lowerTitle.includes('game of thrones') || lowerTitle.includes('clash of kings') || lowerTitle.includes('storm of swords') || lowerTitle.includes('feast for crows') || lowerTitle.includes('dance with dragons')))) {
+        return 'georgerrmartin_asongoficeandfire';
+      }
+      if (primaryAuth.includes('collins') && (lowerTitle.includes('hunger games') || lowerTitle.includes('catching fire') || lowerTitle.includes('mockingjay'))) {
+        return 'suzannecollins_thehungergames';
+      }
+      if (primaryAuth.includes('meyer') && (lowerTitle.includes('twilight') || lowerTitle.includes('new moon') || lowerTitle.includes('eclipse') || lowerTitle.includes('breaking dawn'))) {
+        return 'stepheniemeyer_twilight';
+      }
+
+      // 4. Colon prefix
+      if (title.includes(':')) {
+        const beforeColon = title.split(':')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (beforeColon.length >= 4 && !beforeColon.startsWith('thestoryof') && !beforeColon.startsWith('abriefhistory')) {
+          return authPrefix + beforeColon;
+        }
+      }
+
+      return null;
+    };
 
     // Exclude candidates with zero or negligible cosine similarity (sim <= 0.001)
     const validCandidates = hasExplicitPreferences
@@ -405,17 +468,14 @@ class KNNRecommender {
       const book = this._books[index];
       if (!book) continue;
 
+      book.cleanTitle = book.cleanTitle || getCleanTitle(book.title);
+
       const normTitle = book.title.toLowerCase().replace(/[^a-z0-9]/g, '');
-      if (seenTitles.has(normTitle)) continue;
-      seenTitles.add(normTitle);
+      const normClean = book.cleanTitle.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (seenTitles.has(normTitle) || seenTitles.has(normClean)) continue;
 
       // Genuine, authentic similarity score based on cosine alignment
-      let matchScore;
-      if (!hasExplicitPreferences) {
-        matchScore = Math.min(99, Math.max(1, Math.round(sim * 100)));
-      } else {
-        matchScore = Math.min(99, Math.max(1, Math.round(sim * 100)));
-      }
+      const matchScore = Math.min(99, Math.max(1, Math.round(sim * 100)));
 
       // Generate accurate, informative rationale explaining the match
       const reasons = [];
@@ -456,14 +516,39 @@ class KNNRecommender {
         ? reasons.join(', ') + ' in K-NN vector space.'
         : 'Thematic resonance across literary vector space.';
 
-      results.push({
+      const candidateItem = {
         book: book,
         matchScore: matchScore,
         distance: (1.0 - Math.min(1.0, sim)).toFixed(4),
         rationale: rationaleText
-      });
+      };
+
+      const seriesKey = getSeriesKey(book.title, book.author);
+      if (seriesKey) {
+        if (seenSeries.has(seriesKey)) {
+          // Keep secondary volume from series in reserve to backfill if distinct pool < k
+          deferredSeriesBooks.push({ item: candidateItem, normTitle, normClean });
+          continue;
+        }
+        seenSeries.add(seriesKey);
+      }
+
+      seenTitles.add(normTitle);
+      seenTitles.add(normClean);
+      results.push(candidateItem);
 
       if (results.length >= k) break;
+    }
+
+    // Fill remaining slots with deferred series books if distinct pool is smaller than k
+    if (results.length < k && deferredSeriesBooks.length > 0) {
+      for (const { item, normTitle, normClean } of deferredSeriesBooks) {
+        if (seenTitles.has(normTitle) || seenTitles.has(normClean)) continue;
+        seenTitles.add(normTitle);
+        seenTitles.add(normClean);
+        results.push(item);
+        if (results.length >= k) break;
+      }
     }
 
     return {

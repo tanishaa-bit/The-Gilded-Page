@@ -43,13 +43,224 @@ const NOISE_TAGS = new Set([
 const ATMOSPHERE_KEYWORDS = {
   "Dark & Suspenseful": ["dark", "suspense", "gothic", "horror", "thriller", "mystery", "spooky", "detective", "crime", "macabre", "eerie", "noir"],
   "Lyrical & Atmospheric": ["atmospheric", "lyrical", "poetic", "beautiful", "haunting", "literary", "classic-literature", "evocative", "artistic"],
-  "Witty & Romantic": ["romance", "romantic", "witty", "humor", "comedy", "funny", "love", "chick-lit", "satire", "playful"],
+  "Witty & Romantic": ["witty", "humor", "comedy", "funny", "chick-lit", "satire", "playful", "banter", "charming", "lighthearted", "rom-com", "romantic-comedy"],
   "Melancholic & Deep": ["melancholy", "deep", "sad", "emotional", "tragedy", "loss", "drama", "grief", "poignant", "heartbreaking"],
   "Grand & Mythical": ["mythology", "epic", "fantasy", "high-fantasy", "magic", "adventure", "world-building", "dragons", "heroic", "legend"],
   "Philosophical & Inspiring": ["philosophy", "inspirational", "thoughtful", "life", "wisdom", "meaning", "existential", "intellectual", "reflection"],
   "Cozy & Reflective": ["cozy", "reflective", "comfort", "heartwarming", "family", "friendship", "nostalgic", "gentle", "wholesome"],
   "Fast-Paced & Gripping": ["fast-paced", "action", "thriller", "page-turner", "gripping", "intense", "survival", "adrenalin", "adventure"]
 };
+
+// Verified local high-res covers for canonical and popular volumes
+const VERIFIED_LOCAL_COVERS = {
+  "prideandprejudice": "images/covers/pride-and-prejudice.jpg",
+  "thegreatgatsby": "images/covers/the-great-gatsby.jpg",
+  "janeeyre": "images/covers/jane-eyre.jpg",
+  "thepictureofdoriangray": "images/covers/the-picture-of-dorian-gray.jpg",
+  "andthentherewerenone": "images/covers/and-then-there-were-none.jpg",
+  "thehobbit": "images/covers/the-hobbit.jpg",
+  "thehobbitorthereandbackagain": "images/covers/the-hobbit.jpg",
+  "frankenstein": "images/covers/frankenstein.jpg",
+  "thebookthief": "images/covers/the-book-thief.jpg",
+  "thealchemist": "images/covers/the-alchemist.jpg",
+  "wutheringheights": "images/covers/wuthering-heights.jpg",
+  "dracula": "images/covers/dracula.jpg",
+  "thehoundofthebaskervilles": "images/covers/the-hound-of-the-baskervilles.jpg",
+  "crimeandpunishment": "images/covers/crime-and-punishment.jpg",
+  "1984": "images/covers/1984.jpg",
+  "nineteeneightyfour": "images/covers/1984.jpg",
+  "rebecca": "images/covers/rebecca.jpg",
+  "theshadowofthewind": "images/covers/the-shadow-of-the-wind.jpg",
+  "dune": "images/covers/dune.jpg",
+  "senseandsensibility": "images/covers/sense-and-sensibility.jpg",
+  "thefellowshipofthering": "images/covers/the-fellowship-of-the-ring.jpg",
+  "greatexpectations": "images/covers/great-expectations.jpg",
+  "allthelightwecannotsee": "images/covers/all-the-light-we-cannot-see.jpg",
+  "themidnightlibrary": "images/covers/the-midnight-library.jpg",
+  "thehungergames": "images/covers/the-hunger-games.jpg",
+  "thefaultinourstars": "images/covers/the-fault-in-our-stars.jpg",
+  "harrypotterandthesorcerersstone": "images/covers/harry-potter-and-the-philosophers-stone.jpg",
+  "harrypotterandthephilosophersstone": "images/covers/harry-potter-and-the-philosophers-stone.jpg",
+  "thelovehypothesis": "images/covers/the-love-hypothesis.jpg",
+  "beachread": "images/covers/beach-read.jpg",
+  "mebeforeyou": "images/covers/me-before-you.jpg",
+  "littlewomen": "images/covers/little-women.jpg",
+  "thenotebook": "images/covers/the-notebook.jpg",
+  "sixofcrows": "images/covers/six-of-crows.jpg",
+  "thecruelprince": "images/covers/the-cruel-prince.jpg",
+  "fourthwing": "images/covers/fourth-wing.jpg",
+  "thesilentpatient": "images/covers/the-silent-patient.jpg",
+  "gonegirl": "images/covers/gone-girl.jpg",
+  "themartian": "images/covers/the-martian.jpg",
+  "projecthailmary": "images/covers/project-hail-mary.jpg",
+  "thenightingale": "images/covers/the-nightingale.jpg",
+  "thesevenhusbandsofevelynhugo": "images/covers/the-seven-husbands-of-evelyn-hugo.jpg",
+  "thehauntingofhillhouse": "images/covers/the-haunting-of-hill-house.jpg",
+  "theperksofbeingawallflower": "images/covers/the-perks-of-being-a-wallflower.jpg",
+  "thesecrethistory": "images/covers/the-secret-history.jpg",
+  "theinheritancegames": "images/covers/the-inheritance-games.jpg",
+  "thecountofmontecristo": "images/covers/the-count-of-monte-cristo.jpg",
+  "treasureisland": "images/covers/treasure-island.jpg",
+  "thecallofthewild": "images/covers/the-call-of-the-wild.jpg",
+  "thepillarsoftheearth": "images/covers/the-pillars-of-the-earth.jpg",
+  "babel": "images/covers/babel.jpg",
+  "ninthhouse": "images/covers/ninth-house.jpg",
+  "murderontheorientexpress": "images/covers/murder-on-the-orient-express.jpg",
+  "agoodgirlsguidetomurder": "images/covers/a-good-girls-guide-to-murder.jpg",
+  "ifwewerevillains": "images/covers/if-we-were-villains.jpg",
+  "lifeofpi": "images/covers/life-of-pi.jpg"
+};
+
+/**
+ * Strips redundant series tags from book titles while preserving the core volume title.
+ * e.g., "Ouran High School Host Club, Vol. 15 (Ouran High School Host Club, #15)" -> "Ouran High School Host Club, Vol. 15"
+ */
+function cleanBookTitle(title) {
+  if (!title) return '';
+  return title
+    .replace(/\s*\([^)]*(?:#\d+|Book\s+\d+|Vol\.?\s+\d+|Volume\s+\d+|Part\s+\d+)[^)]*\)\s*$/i, '')
+    .trim();
+}
+
+/**
+ * Extracts a normalized series identifier from title to prevent multiple volumes of the same series
+ * from monopolizing top recommendation slots.
+ */
+function extractSeriesKey(title, author) {
+  if (!title) return null;
+  const primaryAuth = author ? author.split(',')[0].toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+  const authPrefix = primaryAuth ? primaryAuth + '_' : '';
+
+  // 1. Parenthetical series notation, e.g. "(Ouran High School Host Club, #15)", "(Harry Potter, #1)"
+  const parenMatch = title.match(/\(([^,)]+?)(?:,\s*|\s+)(?:#\d+|Book\s+\d+|Vol\.?\s+\d+|Volume\s+\d+|Part\s+\d+)[^)]*\)/i);
+  if (parenMatch && parenMatch[1]) {
+    const clean = parenMatch[1].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (clean.length >= 3) return authPrefix + clean;
+  }
+
+  // 2. Volume/Book notation, e.g. "Ouran High School Host Club, Vol. 1"
+  const volMatch = title.match(/^(.*?)(?:,\s*|\s+)(?:Vol\.?|Volume|Book)\s*\d+/i);
+  if (volMatch && volMatch[1]) {
+    const clean = volMatch[1].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (clean.length >= 3) return authPrefix + clean;
+  }
+
+  // 3. Prominent series titles that don't always have parentheses in goodbooks:
+  const lowerTitle = title.toLowerCase();
+  if (lowerTitle.includes('harry potter') && (primaryAuth.includes('rowling') || lowerTitle.includes('philosopher') || lowerTitle.includes('sorcerer') || lowerTitle.includes('azkaban') || lowerTitle.includes('chamber') || lowerTitle.includes('goblet') || lowerTitle.includes('phoenix') || lowerTitle.includes('hallows') || lowerTitle.includes('halfblood'))) {
+    return 'jkrowling_harrypotter';
+  }
+  if ((lowerTitle.includes('the lord of the rings') || lowerTitle.includes('fellowship of the ring') || lowerTitle.includes('two towers') || lowerTitle.includes('return of the king')) && primaryAuth.includes('tolkien')) {
+    return 'jrrtolkien_thelordoftherings';
+  }
+  if (lowerTitle.includes('song of ice and fire') || (primaryAuth.includes('martin') && (lowerTitle.includes('game of thrones') || lowerTitle.includes('clash of kings') || lowerTitle.includes('storm of swords') || lowerTitle.includes('feast for crows') || lowerTitle.includes('dance with dragons')))) {
+    return 'georgerrmartin_asongoficeandfire';
+  }
+  if (primaryAuth.includes('collins') && (lowerTitle.includes('hunger games') || lowerTitle.includes('catching fire') || lowerTitle.includes('mockingjay'))) {
+    return 'suzannecollins_thehungergames';
+  }
+  if (primaryAuth.includes('meyer') && (lowerTitle.includes('twilight') || lowerTitle.includes('new moon') || lowerTitle.includes('eclipse') || lowerTitle.includes('breaking dawn'))) {
+    return 'stepheniemeyer_twilight';
+  }
+
+  // 4. Colon prefix, e.g. "Series Name: Subtitle"
+  if (title.includes(':')) {
+    const beforeColon = title.split(':')[0].trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (beforeColon.length >= 4 && !beforeColon.startsWith('thestoryof') && !beforeColon.startsWith('abriefhistory')) {
+      return authPrefix + beforeColon;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Normalizes raw ISBN fields from dataset, restoring leading zeros and computing ISBN-13
+ */
+function normalizeIsbn(rawIsbn, rawIsbn13) {
+  if (typeof CoverResolver !== 'undefined' && CoverResolver.normalizeIsbn) {
+    return CoverResolver.normalizeIsbn(rawIsbn, rawIsbn13);
+  }
+  let isbn10 = '';
+  let isbn13 = '';
+
+  if (rawIsbn) {
+    const clean = String(rawIsbn).trim().toUpperCase().replace(/[^0-9X]/g, '');
+    if (clean.length === 10) {
+      isbn10 = clean;
+    } else if (clean.length === 9) {
+      isbn10 = '0' + clean;
+    } else if (clean.length === 8) {
+      isbn10 = '00' + clean;
+    } else if (clean.length === 13) {
+      isbn13 = clean;
+    }
+  }
+
+  if (rawIsbn13) {
+    const rawStr = String(rawIsbn13).trim();
+    if (/^\d{13}$/.test(rawStr)) {
+      isbn13 = rawStr;
+    } else if (rawStr.toLowerCase().includes('e+')) {
+      const num = Number(rawStr);
+      if (!isNaN(num) && num > 0) {
+        try {
+          const expanded = BigInt(Math.round(num)).toString();
+          if (expanded.length === 13) isbn13 = expanded;
+        } catch (e) {}
+      }
+    }
+  }
+
+  if (isbn10 && (!isbn13 || isbn13.length !== 13)) {
+    const core = isbn10.substring(0, 9);
+    if (/^\d{9}$/.test(core)) {
+      const s = '978' + core;
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += parseInt(s[i], 10) * (i % 2 === 0 ? 1 : 3);
+      }
+      const check = (10 - (sum % 10)) % 10;
+      isbn13 = s + check;
+    }
+  }
+
+  return { isbn: isbn10, isbn13: isbn13 };
+}
+
+/**
+ * Resolves verified book cover, checking local assets and Open Library ISBN before falling back to SVG.
+ */
+function resolveBookCover(title, author, rawImg, isbn, rawSmallImg, goodreadsId) {
+  if (typeof CoverResolver !== 'undefined' && CoverResolver.resolveBookCover) {
+    return CoverResolver.resolveBookCover(title, author, rawImg, isbn, rawSmallImg, goodreadsId);
+  }
+  const clean = cleanBookTitle(title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const orig = (title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  if (VERIFIED_LOCAL_COVERS[clean]) return VERIFIED_LOCAL_COVERS[clean];
+  if (VERIFIED_LOCAL_COVERS[orig]) return VERIFIED_LOCAL_COVERS[orig];
+
+  if (rawImg && !rawImg.includes('nophoto') && (rawImg.startsWith('http://') || rawImg.startsWith('https://'))) {
+    return rawImg.replace(/^http:\/\//i, 'https://');
+  }
+
+  if (rawSmallImg && !rawSmallImg.includes('nophoto') && (rawSmallImg.startsWith('http://') || rawSmallImg.startsWith('https://'))) {
+    return rawSmallImg.replace(/^http:\/\//i, 'https://');
+  }
+
+  const normalized = normalizeIsbn(isbn, '');
+  const cleanIsbn = normalized.isbn13 || normalized.isbn;
+  if (cleanIsbn && cleanIsbn.length >= 9 && cleanIsbn !== '0') {
+    return `https://covers.openlibrary.org/b/isbn/${cleanIsbn}-M.jpg?default=false`;
+  }
+
+  if (goodreadsId && /^\d+$/.test(String(goodreadsId))) {
+    return `https://covers.openlibrary.org/b/goodreads/${goodreadsId}-M.jpg?default=false`;
+  }
+
+  return 'images/covers/antique-book-cover.svg';
+}
 
 /**
  * Robust CSV Line Parser supporting quoted fields, escaped quotes, and interior commas.
@@ -225,7 +436,9 @@ async function loadDataset() {
             return idx !== undefined && idx < cols.length ? cols[idx].trim() : '';
           };
 
-          const bookId = getCol('book_id') || getCol('id') || String(i);
+          const rawId = getCol('id') || String(i);
+          const bookId = getCol('book_id') || rawId;
+          const goodreadsBookId = getCol('goodreads_book_id') || getCol('best_book_id') || bookId;
           const title = getCol('title') || getCol('original_title') || 'Untitled Volume';
           const author = getCol('authors') || 'Unknown Author';
           const year = parseFloat(getCol('original_publication_year')) || 1900;
@@ -242,9 +455,13 @@ async function loadDataset() {
           const highSatisfactionRatio = (r4 + r5) / totalDist;
 
           const rawTags = bookIdToTags.get(bookId) || [];
-          const rawImg = getCol('image_url') || getCol('small_image_url') || '';
-          const hasValidImg = rawImg && !rawImg.includes('nophoto') && (rawImg.startsWith('http://') || rawImg.startsWith('https://'));
-          const coverUrl = hasValidImg ? rawImg : 'images/covers/antique-book-cover.svg';
+          const rawImg = getCol('image_url') || '';
+          const rawSmallImg = getCol('small_image_url') || '';
+          const rawIsbn = getCol('isbn') || '';
+          const rawIsbn13 = getCol('isbn13') || '';
+          const { isbn, isbn13 } = normalizeIsbn(rawIsbn, rawIsbn13);
+          const cleanTitle = cleanBookTitle(title);
+          const coverUrl = resolveBookCover(title, author, rawImg, isbn || isbn13, rawSmallImg, goodreadsBookId);
 
           const primaryGenre = inferGenre(rawTags, title);
           const atmospheres = deriveAtmosphere(rawTags, title, '');
@@ -259,14 +476,20 @@ async function loadDataset() {
             ...atmospheres.map(a => a.toLowerCase())
           ]));
 
-          goodbooks.push({
+          const bookObj = {
             id: `goodbooks-${bookId}`,
+            goodreadsBookId: goodreadsBookId,
             title: title,
+            cleanTitle: cleanTitle,
             author: author,
             year: Math.round(year),
             genre: primaryGenre,
             secondaryGenres: rawTags.slice(0, 3),
             coverUrl: coverUrl,
+            imageUrl: rawImg,
+            smallImageUrl: rawSmallImg,
+            isbn: isbn,
+            isbn13: isbn13,
             rating: avgRating,
             ratingsCount: ratingsCount,
             ratingsCountStr: ratingsCount >= 1000000 
@@ -283,7 +506,13 @@ async function loadDataset() {
             pages: Math.max(120, Math.min(1200, Math.round(300 + (title.length * 7) % 250))),
             era: year < 1900 ? "Victorian & 19th Century" : (year < 1940 ? "Early 20th Century" : "Contemporary Classic"),
             themes: rawTags.slice(0, 4)
-          });
+          };
+
+          if (typeof CoverResolver !== 'undefined' && CoverResolver.registerBook) {
+            CoverResolver.registerBook(bookObj);
+          }
+
+          goodbooks.push(bookObj);
         }
       }
     }
@@ -308,6 +537,16 @@ async function loadDataset() {
   
   // Ensure every handcrafted book has its full genre, moods, and themes inside tags, plus rotating demoPlatform
   customBooks.forEach((b, idx) => {
+    b.cleanTitle = b.cleanTitle || cleanBookTitle(b.title);
+    if (b.isbn || b.isbn13) {
+      const norm = normalizeIsbn(b.isbn, b.isbn13);
+      b.isbn = norm.isbn || b.isbn;
+      b.isbn13 = norm.isbn13 || b.isbn13;
+    }
+    b.coverUrl = resolveBookCover(b.title, b.author, b.coverUrl, b.isbn || b.isbn13, b.smallImageUrl, b.goodreadsBookId);
+    if (typeof CoverResolver !== 'undefined' && CoverResolver.registerBook) {
+      CoverResolver.registerBook(b);
+    }
     const combined = [
       b.genre,
       ...(b.secondaryGenres || []),
@@ -343,6 +582,14 @@ async function loadDataset() {
         if (!customMatch.demoPlatform && gb.demoPlatform) {
           customMatch.demoPlatform = gb.demoPlatform;
         }
+        if (!customMatch.isbn && gb.isbn) customMatch.isbn = gb.isbn;
+        if (!customMatch.isbn13 && gb.isbn13) customMatch.isbn13 = gb.isbn13;
+        if (!customMatch.goodreadsBookId && gb.goodreadsBookId) customMatch.goodreadsBookId = gb.goodreadsBookId;
+        if (!customMatch.imageUrl && gb.imageUrl) customMatch.imageUrl = gb.imageUrl;
+        if (!customMatch.smallImageUrl && gb.smallImageUrl) customMatch.smallImageUrl = gb.smallImageUrl;
+        if (typeof CoverResolver !== 'undefined' && CoverResolver.registerBook) {
+          CoverResolver.registerBook(customMatch);
+        }
       }
       return false;
     }
@@ -371,7 +618,17 @@ async function loadDataset() {
 
 if (typeof window !== 'undefined') {
   window.loadDataset = loadDataset;
+  window.cleanBookTitle = cleanBookTitle;
+  window.extractSeriesKey = extractSeriesKey;
+  window.resolveBookCover = resolveBookCover;
+  window.VERIFIED_LOCAL_COVERS = VERIFIED_LOCAL_COVERS;
 }
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { loadDataset };
+  module.exports = { 
+    loadDataset, 
+    cleanBookTitle, 
+    extractSeriesKey, 
+    resolveBookCover, 
+    VERIFIED_LOCAL_COVERS 
+  };
 }
